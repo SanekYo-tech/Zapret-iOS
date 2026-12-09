@@ -7,6 +7,9 @@ nonisolated public enum Domains {
     public static func normalize(_ raw: String) -> String? {
         var s = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if s.hasPrefix("#") || s.isEmpty { return nil }
+        // Flowseal and tpws use ^ for a strict host match; keep it.
+        let strict = s.hasPrefix("^")
+        if strict { s.removeFirst() }
         if let range = s.range(of: "://") { s = String(s[range.upperBound...]) }
         if let cut = s.firstIndex(where: { "/?#:".contains($0) }) { s = String(s[..<cut]) }
         if s.hasPrefix("*.") { s.removeFirst(2) }
@@ -16,7 +19,7 @@ nonisolated public enum Domains {
         guard s.contains("."), !s.hasPrefix("."), !s.contains(".."),
               s.unicodeScalars.allSatisfy(allowed.contains),
               s.count <= 253 else { return nil }
-        return s
+        return strict ? "^" + s : s
     }
 
     /// Splits pasted text or a file on whitespace, commas, and semicolons,

@@ -60,7 +60,7 @@ final class StrategyFinder {
     static func strategies(for urls: [URL], depth: ScanDepth) -> [(id: String, name: String, arguments: [String])] {
         switch depth {
         case .quick:
-            Preset.all.map { (id: $0.id, name: $0.name, arguments: $0.arguments) }
+            Preset.quickScan.map { (id: $0.id, name: $0.name, arguments: $0.arguments) }
         case .thorough:
             urls.first.map { ScanPlan.tries(for: $0).map { (id: $0.id, name: $0.name, arguments: $0.arguments) } } ?? []
         }

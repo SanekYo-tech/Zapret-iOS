@@ -49,6 +49,18 @@
       },
       "comment" : "Default name for a duplicated strategy; %@ is the original strategy name."
     },
+    "%@ is mapped to tpws splits." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ преобразовано в сплиты tpws."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
     "%@ is set by the app. Remove it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -800,6 +812,18 @@
           }
         }
       }
+    },
+    "%lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      },
+      "comment" : "A count on its own"
     },
     "%lld HTTP tricks" : {
       "extractionState" : "manual",
@@ -1892,6 +1916,30 @@
         }
       }
     },
+    "1.1.1.1 (plain)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1.1.1.1 (без шифрования)"
+          }
+        }
+      },
+      "comment" : "DNS choice"
+    },
+    "1.1.1.1 (unencrypted)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1.1.1.1 (без шифрования)"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "3 times" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1938,6 +1986,42 @@
           }
         }
       }
+    },
+    "A fake host name cannot be injected into someone else's TLS handshake without raw packets; splitting around the real host name remains." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковое имя хоста нельзя вставить в чужое TLS-рукопожатие без сырых пакетов; остаётся сплит вокруг настоящего имени."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "A first-byte split and a TLS record split in the middle of the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит первого байта и разделение TLS-записи в середине имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "A heavy profile; if a site breaks on it, use a simpler one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяжёлый профиль; если сайт на нём ломается, выберите что-то проще."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "A list of IP addresses" : {
       "extractionState" : "manual",
@@ -2033,6 +2117,78 @@
         }
       }
     },
+    "A local VPN, not a server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальный VPN, а не сервер"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "A minimal split after the first byte and a TLS record split at the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минимальный сплит после первого байта и разделение TLS-записи на имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "A split after the first byte, an out-of-band byte, and a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит после первого байта, OOB-байт и разделение TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "A split after the second byte and a second split inside the domain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит после второго байта и ещё один внутри домена."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "A split at the start and in the domain, followed by disorder and a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит в начале и в домене, затем disorder и разделение TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "A strategy for your provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стратегия для вашего провайдера"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "A text file with one IP address or range per line, like 203.0.113.0/24 or 2001:db8::/32. Lines starting with # are skipped, and gzip files work. Zapret downloads it again every day." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2127,6 +2283,18 @@
         }
       }
     },
+    "ALT" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALT"
+          }
+        }
+      },
+      "comment" : "Preset family"
+    },
     "About" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2220,6 +2388,18 @@
           }
         }
       }
+    },
+    "Active strategy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активная стратегия"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Add" : {
       "extractionState" : "manual",
@@ -2451,7 +2631,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавлять внеполосный байт (oob)"
+            "value" : "Добавлять OOB-байт (oob)"
           }
         }
       }
@@ -2597,6 +2777,18 @@
         }
       }
     },
+    "Add the sites you need, turn on Flowseal's lists, and keep QUIC, Discord voice, and games working through the built-in UDP relay." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте нужные сайты, включите списки Flowseal, а QUIC, голос Discord и игры продолжат работать через встроенный UDP-ретранслятор."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Add to" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2643,6 +2835,18 @@
           }
         }
       }
+    },
+    "Add to Favorites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в избранное"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Add to My list" : {
       "extractionState" : "manual",
@@ -2993,6 +3197,42 @@
         }
       }
     },
+    "Adds an urgent byte that the server drops and the filter keeps." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет срочный байт: сервер его отбрасывает, а фильтр оставляет."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Adds fake packets to game UDP." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет фейк-пакеты в UDP игр."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Adds filler before the Host header, so the filter gives up before the name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет заполнитель перед Host, чтобы фильтр сдался раньше имени."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Adds filler headers before the Host header, for plain HTTP sites where the filter reads only the start." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3087,6 +3327,18 @@
         }
       }
     },
+    "All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "All sites" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3133,6 +3385,18 @@
           }
         }
       }
+    },
+    "Already a tpws command line; kept as written." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это уже команда tpws; оставлена как есть."
+          }
+        }
+      },
+      "comment" : "Import note"
     },
     "Already in the list." : {
       "extractionState" : "manual",
@@ -3181,6 +3445,18 @@
         }
       }
     },
+    "An experimental profile: disorder, a split in the domain, and a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспериментальный профиль: disorder, сплит в домене и разделение TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "An out-of-band byte and disorder together break connections on iPhone, and tpws refuses them. Turn on only one of them." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3223,7 +3499,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone внеполосный байт и disorder вместе ломают соединения, и tpws их не принимает. Включите что-то одно."
+            "value" : "На iPhone OOB-байт и disorder вместе ломают соединения, и tpws их не принимает. Включите что-то одно."
           }
         }
       }
@@ -3275,6 +3551,90 @@
         }
       }
     },
+    "Apply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применить"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Apps fall back from QUIC to TCP, where tpws can split the handshake." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложения переходят с QUIC на TCP, где tpws может разделить рукопожатие."
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
+    "Apps' TCP traffic goes through tpws with %@. There is no proxy server." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TCP-трафик приложений идёт через tpws со стратегией «%@». Прокси-сервера нет."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TCP-трафик приложений пойдёт через tpws на этом iPhone, как локальный VPN."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "As configured by the network" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как настроено в сети"
+          }
+        }
+      },
+      "comment" : "DNS choice"
+    },
+    "Available on iOS through tpws without changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает на iOS через tpws без изменений."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Block QUIC" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокировать QUIC"
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
     "Blocked sites" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3321,6 +3681,18 @@
           }
         }
       }
+    },
+    "Blue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синий"
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Built-in" : {
       "extractionState" : "manual",
@@ -3749,6 +4121,18 @@
         }
       }
     },
+    "Changes how the HTTP Host header is written." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Меняет запись заголовка Host в HTTP."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Changes how the Host header is written, for sites that still use plain HTTP." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3983,6 +4367,18 @@
           }
         }
       }
+    },
+    "Classic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Классика"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "Clear" : {
       "extractionState" : "manual",
@@ -4266,6 +4662,30 @@
         }
       }
     },
+    "Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Copied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировано"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Copy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4454,6 +4874,18 @@
         }
       }
     },
+    "Copy flags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать флаги"
+          }
+        }
+      },
+      "comment" : "Accessibility label"
+    },
     "Could not connect" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4500,6 +4932,18 @@
           }
         }
       }
+    },
+    "Could not refresh. The bundled lists still work offline." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить. Встроенные списки продолжат работать офлайн."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Create" : {
       "extractionState" : "manual",
@@ -4595,6 +5039,18 @@
         }
       }
     },
+    "Cuts the TLS hello into two records, so the site name crosses a record boundary." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режет TLS-приветствие на две записи, чтобы имя сайта оказалось на границе записей."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Cuts the TLS hello into two records, then splits the packet at the domain. Works on most providers." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4688,6 +5144,54 @@
           }
         }
       }
+    },
+    "Cuts the first packet so the filter cannot read the whole site name in one piece." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режет первый пакет, чтобы фильтр не прочитал имя сайта целиком."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Cuts the host out of the ClientHello and sends the rest in disorder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вырезает хост из ClientHello и отправляет остальное в беспорядке."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "DNS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "DNS queries go through the tunnel." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS-запросы идут через туннель."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Delete" : {
       "extractionState" : "manual",
@@ -4830,6 +5334,18 @@
           }
         }
       }
+    },
+    "Delete this strategy?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить эту стратегию?"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Deleted %@" : {
       "extractionState" : "manual",
@@ -5247,6 +5763,42 @@
         }
       }
     },
+    "Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробнее"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Discord voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голос Discord"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Discord voice fake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакеты для голоса Discord"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Disorder" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5294,6 +5846,18 @@
         }
       }
     },
+    "Disorder and a split in the domain; a heavier variant for filters that reassemble quickly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disorder и сплит в домене; более тяжёлый вариант для фильтров, которые быстро собирают пакеты."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "Disorder applies to" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5340,6 +5904,42 @@
           }
         }
       }
+    },
+    "Disorder inside the server name with a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disorder внутри имени сервера с разделением TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Disorder with a TLS record split in the middle of the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disorder с разделением TLS-записи в середине имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "DoH encrypts DNS queries; plain 1.1.1.1 and the provider DNS do not." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DoH шифрует DNS-запросы; обычный 1.1.1.1 и DNS провайдера — нет."
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Domains blocked in Russia, as the AntiZapret project collects them. A large list." : {
       "extractionState" : "manual",
@@ -5853,7 +6453,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зашифрованный DNS"
+            "value" : "DNS"
           }
         }
       }
@@ -6140,6 +6740,30 @@
         }
       }
     },
+    "Exclusions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исключения"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Experimental" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспериментальные"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "Extra space after method" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6186,6 +6810,198 @@
           }
         }
       }
+    },
+    "Fake + pass through" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк + пропуск"
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
+    "Fake TLS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-TLS"
+          }
+        }
+      },
+      "comment" : "Preset family"
+    },
+    "Fake TLS and a split of the first byte, the second-level domain, and the middle of the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковый TLS и сплит первого байта, домена второго уровня и середины имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake TLS and multidisorder at the first byte and the middle of the domain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-TLS и мультиdisorder на первом байте и в середине домена."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake TLS and raw sequence numbers are replaced by disorder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-TLS и сырые номера последовательности заменены беспорядком."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake TLS auto: disorder and two split points, the usual first choice for a stubborn site." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматический фейк-TLS: disorder и две точки сплита — обычный первый выбор для упрямого сайта."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake TLS packets need raw packets; disorder plus two splits is the iOS equivalent." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-TLS-пакетам нужны сырые пакеты; на iOS это disorder и два сплита."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake TLS packets with a wrong sequence number; on iOS it is disorder plus a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-TLS-пакеты с неверным номером последовательности; на iOS это disorder и разделение TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake packet TTL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TTL фейк-пакетов"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Fake packets are replaced by disorder. Try it when every split breaks a site." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакеты заменены беспорядком. Попробуйте, если любой сплит ломает сайт."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake packets need raw sockets; tpws uses splits and disorder instead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакетам нужны сырые сокеты; вместо них tpws использует сплиты и disorder."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "Fake packets per datagram" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакетов на датаграмму"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Fake packets with a timestamp and seqovl need raw packets; disorder and a TLS record split are the closest socket-only equivalents." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакетам с меткой времени и seqovl нужны сырые пакеты; ближайший вариант только через сокеты — disorder и разделение TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Fake payloads are replaced by tpws splits/disorder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковые данные заменены сплитами и беспорядком tpws."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "Fakes are used only in Fake + pass through mode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакеты используются только в режиме «Фейк + пропуск»."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Favorites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Избранное"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Filter by site or text" : {
       "extractionState" : "manual",
@@ -6328,6 +7144,54 @@
         }
       }
     },
+    "Flags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Флаги"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Follow New Lines" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следовать за новыми строками"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "For cellular networks and CGNAT: a first-byte split, disorder, a TLS record split, and host case changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для мобильных сетей и CGNAT: сплит первого байта, disorder, разделение TLS-записи и смена регистра хоста."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "For iOS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для iOS"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "For sites that still use plain HTTP. Host spelling is exactly 4 letters; padding adds that many bytes of dummy headers before Host, so the filter gives up before it reaches the site name." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6375,6 +7239,18 @@
         }
       }
     },
+    "Four split points across the domain and the end of the host name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Четыре точки сплита по домену и в конце имени хоста."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "From the address" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6417,10 +7293,46 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По адресу"
+            "value" : "Из адреса"
           }
         }
       }
+    },
+    "Full third-party notices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полные уведомления третьих сторон"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Game filter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игровой фильтр"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Game filter (UDP)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игровой фильтр (UDP)"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "General" : {
       "extractionState" : "manual",
@@ -6468,6 +7380,42 @@
           }
         }
       }
+    },
+    "General domains" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основной список"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "General list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общий список"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Graphite" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Графитовый"
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "HTTP" : {
       "extractionState" : "manual",
@@ -6657,6 +7605,18 @@
         }
       }
     },
+    "Handled by the built-in relay; the real UDP packet still arrives." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обрабатывается встроенным ретранслятором; настоящий UDP-пакет всё равно доходит."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Host case" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6704,6 +7664,18 @@
         }
       }
     },
+    "Host fake split for YouTube, OOB byte for the general list." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковый сплит хоста для YouTube, OOB-байт для общего списка."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "Host padding %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6746,7 +7718,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заполнение %@"
+            "value" : "Паддинг %@"
           }
         }
       }
@@ -6891,6 +7863,30 @@
           }
         }
       }
+    },
+    "Host tricks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Трюки с Host"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Host-boundary split for YouTube, OOB byte and TLS record for the other sites." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит на границе хоста для YouTube, OOB-байт и TLS-запись для остальных сайтов."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "How tpws changes your traffic so the filter cannot read it." : {
       "extractionState" : "manual",
@@ -7174,6 +8170,42 @@
         }
       }
     },
+    "IP ranges for the game filter. The 577 KB file stays off by default; iOS gives the VPN little memory." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP-диапазоны для игрового фильтра. Файл на 577 КБ по умолчанию выключен: iOS даёт VPN мало памяти."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "IP ranges for the ipset profile. The 577 KB file stays off by default; iOS gives the VPN little memory." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP-диапазоны для ipset-профиля. Файл на 577 КБ по умолчанию выключен: iOS даёт VPN мало памяти."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "IP set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP-набор"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Import from File…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7221,6 +8253,30 @@
         }
       }
     },
+    "Import from zapret" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт из zapret"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Imported Strategy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортированная стратегия"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "In use" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7263,10 +8319,58 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбрана"
+            "value" : "Используется"
           }
         }
       }
+    },
+    "Indigo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Индиго"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Insert Example" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить пример"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "It is removed from this iPhone. You can undo it on the Strategies page." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Она будет удалена с этого iPhone. Отменить можно на странице «Стратегии»."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "It may have been deleted." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возможно, она удалена."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Keep the bypass on" : {
       "extractionState" : "manual",
@@ -7498,7 +8602,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Светлое и тёмное оформление следуют настройкам iPhone."
+            "value" : "Светлая и тёмная тема следуют системной."
           }
         }
       }
@@ -7596,6 +8700,18 @@
           }
         }
       }
+    },
+    "Lists from zapret" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Списки из zapret"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Lists that zapret's own scripts download. Choose one to fill in the form." : {
       "extractionState" : "manual",
@@ -7738,6 +8854,18 @@
         }
       }
     },
+    "MIT License" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лицензия MIT"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "MiXeD domain case" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7784,6 +8912,30 @@
           }
         }
       }
+    },
+    "Mint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мятный"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Mobile (iOS)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мобильная (iOS)"
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "More" : {
       "extractionState" : "manual",
@@ -8020,6 +9172,18 @@
         }
       }
     },
+    "Multiple winws groups are merged into one tpws profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Несколько групп winws объединены в один профиль tpws."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
     "My List" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8160,6 +9324,18 @@
           }
         }
       }
+    },
+    "My list only: a site outside it opens directly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только «Мой список»: сайт вне его открывается напрямую."
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Name" : {
       "extractionState" : "manual",
@@ -8349,6 +9525,30 @@
         }
       }
     },
+    "No UDP at all. Most apps fall back, but voice and games stop." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP отключён полностью. Большинство приложений перейдёт на TCP, но голос и игры перестанут работать."
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
+    "No UDP at all. Name lookup switches to DoH; voice and games stop." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP полностью отключён. Поиск имён переключается на DoH; голос и игры перестают работать."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "No Wi-Fi address. Connect this iPhone to Wi-Fi to share." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8490,6 +9690,30 @@
         }
       }
     },
+    "No favorites yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В избранном пока пусто"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "No flags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без флагов"
+          }
+        }
+      },
+      "comment" : "Empty flags block"
+    },
     "No flags: traffic is passed through unchanged." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8626,10 +9850,22 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если протокол не выбран, подходят все; «Другие» — всё, что не HTTP и не TLS. Начало и конец задаются смещением в байтах либо n и номером блока данных, например n2. Внеполосный байт — один символ или 0x и две шестнадцатеричные цифры. Любой desync-флаг tpws можно указать в поле «Другие флаги tpws»."
+            "value" : "Если протокол не выбран, подходят все; «Другие» — всё, что не HTTP и не TLS. Начало и конец задаются смещением в байтах либо n и номером блока данных, например n2. OOB-байт — один символ или 0x и две шестнадцатеричные цифры. Любой desync-флаг tpws можно указать в поле «Другие флаги tpws»."
           }
         }
       }
+    },
+    "No sites match the search." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ни один сайт не совпал с поиском."
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "No sites. Type one above." : {
       "extractionState" : "manual",
@@ -8724,6 +9960,18 @@
           }
         }
       }
+    },
+    "No strategies found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стратегии не найдены"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "No strategy opened %@." : {
       "extractionState" : "manual",
@@ -8865,6 +10113,18 @@
           }
         }
       }
+    },
+    "Nothing could be translated directly; the profile starts with a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не удалось перевести напрямую; профиль начинается с разделения TLS-записи."
+          }
+        }
+      },
+      "comment" : "Import note"
     },
     "Nothing yet" : {
       "extractionState" : "manual",
@@ -9053,6 +10313,30 @@
           }
         }
       }
+    },
+    "OOB byte and disorder cannot be used together on iOS; disorder was kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OOB-байт и disorder нельзя использовать вместе на iOS; оставлен disorder."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "OOB byte plus a TLS record split in the middle of the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OOB-байт и разделение TLS-записи в середине имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "OOB byte value" : {
       "extractionState" : "manual",
@@ -9286,7 +10570,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone внеполосный байт и disorder вместе ломают соединения. Включите что-то одно."
+            "value" : "На iPhone OOB-байт и disorder вместе ломают соединения. Включите что-то одно."
           }
         }
       }
@@ -9385,6 +10669,18 @@
         }
       }
     },
+    "One OOB byte at the server name; the smallest aggressive profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Один OOB-байт на имени сервера; самый маленький агрессивный профиль."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "One site, or several separated by spaces. A strategy works only if every site opens." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9431,6 +10727,42 @@
           }
         }
       }
+    },
+    "Only a TLS record split for the general list; YouTube gets a host-boundary split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только разделение TLS-записи для общего списка; YouTube получает сплит на границе хоста."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Only one VPN can run at a time. Turning on another one turns Zapret off." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одновременно может работать только один VPN: если включить другой, Zapret выключится."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Only the %lld sites in My list go through tpws. Everything else opens directly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через tpws идут только %lld сайтов из «Моего списка». Остальное открывается напрямую."
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Only the %lld sites in your list." : {
       "extractionState" : "manual",
@@ -10016,6 +11348,42 @@
         }
       }
     },
+    "Orange" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оранжевый"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Original command" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходная команда"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Original file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходный файл"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Other" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10105,7 +11473,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Внеполосный байт"
+            "value" : "OOB-байт"
           }
         }
       }
@@ -10152,7 +11520,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Внеполосный байт для"
+            "value" : "OOB-байт для"
           }
         }
       }
@@ -10246,10 +11614,22 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Раздутый HTTP-заголовок"
+            "value" : "HTTP-заголовок с паддингом"
           }
         }
       }
+    },
+    "Padding" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дополнение"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "Padding before Host" : {
       "extractionState" : "manual",
@@ -10293,10 +11673,34 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заполнение перед Host"
+            "value" : "Паддинг перед Host"
           }
         }
       }
+    },
+    "Pass through" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропускать"
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
+    "Paste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Paste Sites" : {
       "extractionState" : "manual",
@@ -10345,6 +11749,42 @@
         }
       }
     },
+    "Paste a line from a general .bat file, a winws command, or tpws flags. Zapret keeps what iOS can run and lists what it cannot." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставьте строку из файла general .bat, команду winws или флаги tpws. Zapret оставит то, что работает на iOS, и покажет, что не удалось перенести."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Paste a winws command line or tpws flags here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставьте команду winws или флаги tpws."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Petrol" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Петроль"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Pick tpws options in a form" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10392,6 +11832,18 @@
         }
       }
     },
+    "Pink" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розовый"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Preview of the accent color" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10438,6 +11890,42 @@
           }
         }
       }
+    },
+    "Problems" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проблемы"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Provider DNS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS провайдера"
+          }
+        }
+      },
+      "comment" : "DNS choice"
+    },
+    "Provider DNS (unencrypted)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS провайдера (без шифрования)"
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Putting your strategy back…" : {
       "extractionState" : "manual",
@@ -10580,6 +12068,54 @@
         }
       }
     },
+    "QUIC blocked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC заблокирован"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "QUIC fake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC-фейк"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "QUIC padding" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Паддинг QUIC"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "QUIC, Discord voice, and games get fake packets first; real UDP still arrives." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC, голос Discord и игры сначала получают фейк-пакеты; настоящий UDP всё равно доходит."
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
     "Quick" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10626,6 +12162,18 @@
           }
         }
       }
+    },
+    "Raw packet fields (seqovl, fooling, TTL, repeats) are not available through SOCKS5." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сырые поля пакетов (seqovl, fooling, TTL, повторы) недоступны через SOCKS5."
+          }
+        }
+      },
+      "comment" : "Import note"
     },
     "Ready-made strategies from zapret. Start with the first one; if a site still does not open, try the next." : {
       "extractionState" : "manual",
@@ -10721,6 +12269,54 @@
         }
       }
     },
+    "Red" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Красный"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Refresh from Flowseal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновить из Flowseal"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Refreshing…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновление…"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Remove from Favorites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из избранного"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Repeat each try" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10767,6 +12363,30 @@
           }
         }
       }
+    },
+    "Replaces the host name with a fake one, then splits around the real server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подменяет имя хоста на фейковое, затем делит пакет вокруг настоящего имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Result" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результат"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Running for" : {
       "extractionState" : "manual",
@@ -10909,6 +12529,18 @@
         }
       }
     },
+    "Save as my strategy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить как свою стратегию"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Scan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11003,6 +12635,42 @@
         }
       }
     },
+    "Search sites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск по сайтам"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "Search strategies" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск стратегий"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Search the log" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск по журналу"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Secure connection failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11092,7 +12760,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбрать"
+            "value" : "Использовать"
           }
         }
       }
@@ -11143,6 +12811,54 @@
           }
         }
       }
+    },
+    "Sends a fake QUIC packet before real UDP/443 traffic." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет фейк-пакет QUIC перед настоящим UDP/443."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Sends a fake packet before Discord voice data." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет фейковый пакет перед голосовыми данными Discord."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Sends the pieces out of order; the server puts them together again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет части не по порядку; сервер собирает их обратно."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Server answered in %lld ms (HTTP %lld)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер ответил за %lld мс (HTTP %lld)."
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Set Bypass" : {
       "extractionState" : "manual",
@@ -11286,6 +13002,18 @@
         }
       }
     },
+    "Several fake ClientHellos and seqovl are replaced by one split, disorder, and a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Несколько фейковых ClientHello и seqovl заменены одним сплитом, беспорядком и разделением TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "Share with devices on this network" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11332,6 +13060,18 @@
           }
         }
       }
+    },
+    "Show All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать все"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Show every connection in the log" : {
       "extractionState" : "manual",
@@ -11427,6 +13167,30 @@
         }
       }
     },
+    "Simple Fake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Простые фейки"
+          }
+        }
+      },
+      "comment" : "Preset family"
+    },
+    "Site address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес сайта"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Site not found" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11520,6 +13284,18 @@
           }
         }
       }
+    },
+    "Sites from Flowseal's general list." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайты из основного списка Flowseal."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Sites here always go straight through, whatever the strategy." : {
       "extractionState" : "manual",
@@ -11662,6 +13438,18 @@
         }
       }
     },
+    "Sites the lists must never touch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайты, которых списки не должны касаться."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Sites to Unblock" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11709,6 +13497,42 @@
         }
       }
     },
+    "Sites, lists, and UDP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайты, списки и UDP"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Skip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропустить"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Skip the introduction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропустить знакомство"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Source" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11755,6 +13579,18 @@
           }
         }
       }
+    },
+    "Split" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "Split + Disorder" : {
       "extractionState" : "manual",
@@ -12085,6 +13921,18 @@
         }
       }
     },
+    "Split, disorder, TLS records: choose a ready-made strategy or let Find a Strategy test them against your sites." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сплит, disorder, TLS-записи: выберите готовую стратегию или дайте «Подбору» проверить их на ваших сайтах."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Splits the first packet in the middle of the site name, so the filter never sees it whole." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12272,6 +14120,18 @@
           }
         }
       }
+    },
+    "Start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Start Test" : {
       "extractionState" : "manual",
@@ -12649,6 +14509,18 @@
         }
       }
     },
+    "Strategies and lists: Flowseal/zapret-discord-youtube (MIT). Engine: bol-van/zapret tpws (MIT). tun2socks: heiher/hev-socks5-tunnel (MIT). Based on gorlev/Zapret-iOS (MIT)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стратегии и списки: Flowseal/zapret-discord-youtube (MIT). Движок: bol-van/zapret tpws (MIT). tun2socks: heiher/hev-socks5-tunnel (MIT). На основе gorlev/Zapret-iOS (MIT)."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Strategies you made from tpws options." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12742,6 +14614,18 @@
           }
         }
       }
+    },
+    "Strategy not found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стратегия не найдена"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Subscribe" : {
       "extractionState" : "manual",
@@ -12883,6 +14767,30 @@
           }
         }
       }
+    },
+    "TCP MD5 signatures are not available; the host is split into its own segment instead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписи TCP MD5 недоступны; вместо них хост выделяется в отдельный сегмент."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "TCP only: UDP passes through without fakes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только TCP: UDP проходит без фейков."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "TLS" : {
       "extractionState" : "manual",
@@ -13119,6 +15027,18 @@
         }
       }
     },
+    "TLS records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLS-записи"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "TLS records at %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13213,6 +15133,18 @@
         }
       }
     },
+    "TTL and repeats apply to fake packets only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TTL и число повторов относятся только к фейк-пакетам."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Tab after host" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13260,6 +15192,18 @@
         }
       }
     },
+    "Tap the button. Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите кнопку. TCP-трафик приложений пойдёт через tpws на этом iPhone, как локальный VPN."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13306,6 +15250,30 @@
           }
         }
       }
+    },
+    "Tap the heart on a strategy to keep it here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите на сердечко у стратегии, чтобы сохранить её здесь."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Teal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бирюзовый"
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "Test Again" : {
       "extractionState" : "manual",
@@ -13495,6 +15463,42 @@
         }
       }
     },
+    "The OOB byte is sent as a real urgent byte; the fake blobs and seqovl are not reproducible." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OOB-байт отправляется как настоящий срочный байт; фейковые блоки и seqovl не воспроизводятся."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The TCP port filter was not understood and was left out." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр TCP-портов не распознан и пропущен."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "The base Flowseal profile: split after the first byte, again inside the domain, and a TLS record split at the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Базовый профиль Flowseal: сплит после первого байта, ещё один внутри домена и разделение TLS-записи на имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13588,6 +15592,18 @@
           }
         }
       }
+    },
+    "The bypass is off: the site opens directly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обход выключен: сайт открывается напрямую."
+          }
+        }
+      },
+      "comment" : "UI string"
     },
     "The bypass is off: this opens the address directly." : {
       "extractionState" : "manual",
@@ -13777,6 +15793,78 @@
         }
       }
     },
+    "The fake TLS packet is replaced by a TLS record split; YouTube uses the host split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-TLS-пакет заменён разделением TLS-записи; YouTube использует сплит хоста."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The fake blobs and seqovl are replaced by an OOB byte and two split points." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковые блоки и seqovl заменены OOB-байтом и двумя точками сплита."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The fake host and TLS blob are not injected; the host boundary is split and an OOB byte is used." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковый хост и TLS-блок не вставляются; пакет делится на границе хоста и добавляется OOB-байт."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The fake host “%@” is replaced by a split around the real host name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейковый хост «%@» заменён сплитом вокруг настоящего имени хоста."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "The fake packets are replaced by an OOB byte at the server name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакеты заменены OOB-байтом на имени сервера."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The fake packets are replaced by disorder and a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фейк-пакеты заменены беспорядком и разделением TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "The filter reads the site name. A strategy can get around this." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13965,6 +16053,42 @@
         }
       }
     },
+    "The lists are bundled with Zapret, so they work offline. Refresh downloads the newest copies from Flowseal's repository." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Списки входят в Zapret и работают офлайн. Обновление скачивает свежие копии из репозитория Flowseal."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "The notices file is missing from this build." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл уведомлений отсутствует в этой сборке."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "The original overlaps sequence numbers (seqovl); iOS sends two normal segments instead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оригинал перекрывает номера последовательности (seqovl); iOS отправляет два обычных сегмента."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "The out-of-band byte must be one character or 0x and two hex digits, like 0x01." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14007,10 +16131,46 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Внеполосный байт — один символ или 0x и две шестнадцатеричные цифры, например 0x01."
+            "value" : "OOB-байт — один символ или 0x и две шестнадцатеричные цифры, например 0x01."
           }
         }
       }
+    },
+    "The packet tunnel did not start. See the log." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пакетный туннель не запустился. Откройте журнал."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "The randomized fake ClientHello is replaced by disorder and a TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Случайный фейковый ClientHello заменён беспорядком и разделением TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The separate list for Google services and YouTube." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отдельный список для сервисов Google и YouTube."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "The server answered with error %lld." : {
       "extractionState" : "manual",
@@ -14058,6 +16218,42 @@
           }
         }
       }
+    },
+    "The site opens through the bypass." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайт открывается через обход."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "The smallest profile: only disorder, no split and no TLS record." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самый маленький профиль: только disorder, без сплита и TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "The split positions are kept; seqovl is replaced by the TLS record split." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позиции сплита сохранены; seqovl заменён разделением TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
     },
     "The tunnel could not be opened." : {
       "extractionState" : "manual",
@@ -14296,6 +16492,30 @@
         }
       }
     },
+    "The tunnel writes a line when it starts, stops, or fails." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Туннель пишет строку при запуске, остановке или ошибке."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "The two fake packets are replaced by disorder; the split positions stay." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Два фейк-пакета заменены беспорядком; позиции сплита сохранены."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "These lists hold %lld entries. The VPN on iPhone has little memory, so very large lists can keep it from starting. Turn off the ones you do not need." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14343,6 +16563,18 @@
         }
       }
     },
+    "Third-party notices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления третьих сторон"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "This address is not a site list." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14389,6 +16621,18 @@
           }
         }
       }
+    },
+    "This line could not be translated. Check that it is a winws or tpws command line." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось перевести строку. Проверьте, что это команда winws или tpws."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "This list has IP addresses, not sites. Choose IP Addresses as its kind." : {
       "extractionState" : "manual",
@@ -14531,6 +16775,18 @@
         }
       }
     },
+    "This profile has no UDP fakes; UDP still passes through." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этом профиле нет UDP-фейков; UDP всё равно проходит."
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
     "This site's address is blocked. Zapret cannot get around that." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14624,6 +16880,18 @@
           }
         }
       }
+    },
+    "This strategy is saved on this iPhone and selected. You can edit it later on the Strategies page." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стратегия сохранится на этом iPhone и станет активной. Позже её можно изменить на странице «Стратегии»."
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Thorough" : {
       "extractionState" : "manual",
@@ -14814,6 +17082,54 @@
         }
       }
     },
+    "Traffic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Трафик"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Translate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевести"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Translated flags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полученные флаги"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Tries %lld recommended strategies. About a minute." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пробует %lld рекомендуемых стратегий. Около минуты."
+          }
+        }
+      },
+      "comment" : "Find a Strategy quick scan"
+    },
     "Tries every split and TLS-record combination zapret's blockcheck tests, with TLS 1.3 and TLS 1.2 separately. Takes a few minutes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14954,6 +17270,30 @@
           }
         }
       }
+    },
+    "Try another name, flags, or show all strategies." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробуйте другое имя или флаги либо покажите все стратегии."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Try in Find a Strategy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробовать в подборе"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Tunnel" : {
       "extractionState" : "manual",
@@ -15662,6 +18002,102 @@
         }
       }
     },
+    "UDP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "UDP / QUIC" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP / QUIC"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "UDP desync is handled by the UDP relay, not by tpws." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP-десинхронизацией занимается UDP-ретранслятор, а не tpws."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "UDP direct" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP напрямую"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "UDP fake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP-фейк"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "UDP is handled by the built-in relay; Discord voice and QUIC work without dropping UDP. TTL and repeats apply to fake packets only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP обрабатывает встроенный ретранслятор: голос Discord и QUIC работают без потери UDP. TTL и число повторов относятся только к фейк-пакетам."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "UDP off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP отключён"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "UDP works normally. Useful when fakes break a game or a voice call." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDP работает как обычно. Полезно, если фейки ломают игру или звонок."
+          }
+        }
+      },
+      "comment" : "UDP mode text"
+    },
     "Undo" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15850,6 +18286,18 @@
         }
       }
     },
+    "Updated %lld lists." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлено списков: %lld."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Use" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15892,10 +18340,22 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбрать"
+            "value" : "Использовать"
           }
         }
       }
+    },
+    "Use Default" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По умолчанию"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Use My List" : {
       "extractionState" : "manual",
@@ -15939,10 +18399,70 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти на мой список"
+            "value" : "Переключиться на мой список"
           }
         }
       }
+    },
+    "Use now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать сейчас"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Use this strategy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать стратегию"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "Violet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фиолетовый"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "What changed on iOS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что изменилось на iOS"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "What it does" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что она делает"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "Where to cut the first packet. A number is a byte offset; markers: method, host, endhost, sld (the site name), midsld (its middle), endsld, sniext (the TLS server-name field). Add +N or -N." : {
       "extractionState" : "manual",
@@ -16226,6 +18746,78 @@
         }
       }
     },
+    "Written for iOS. Try it when Flowseal profiles work on Wi-Fi but not on cellular." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написана для iOS. Попробуйте, если профили Flowseal работают по Wi-Fi, но не в мобильной сети."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Wrong sequence numbers are a raw-packet trick; disorder makes the filter see the segments in the wrong order instead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неверные номера последовательности — трюк с сырыми пакетами; вместо него disorder заставляет фильтр видеть сегменты не по порядку."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "Yellow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жёлтый"
+          }
+        }
+      },
+      "comment" : "UI string"
+    },
+    "YouTube and Google" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube и Google"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "YouTube and Google list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Список YouTube и Google"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "YouTube and Google use the second profile; every other site uses the general flags." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube и Google идут через второй профиль; остальные сайты используют общие флаги."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Your list is empty. Add sites on the Sites page, or choose All sites." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16415,6 +19007,18 @@
       },
       "comment" : "Widget and Control Center control name."
     },
+    "Zapret starts a VPN on this iPhone and changes only the traffic the filter inspects. Nothing is sent to a server." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapret запускает VPN на этом iPhone и меняет только тот трафик, который проверяет фильтр. Ничего не отправляется на сервер."
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "Zapret turns the bypass on with each strategy in turn and opens the sites through it. When it is done, your strategy and the switch go back to how they were." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16603,6 +19207,30 @@
         }
       }
     },
+    "hostfakesplit is mapped to a host-boundary split; fake packets and seqovl are replaced by OOB and disorder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hostfakesplit превращается в сплит на границе хоста; фейк-пакеты и seqovl заменены OOB-байтом и беспорядком."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "iOS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS"
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
     "no flags" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16649,6 +19277,102 @@
           }
         }
       }
+    },
+    "seqovl and raw TCP fields are not available through SOCKS5; the profile uses two splits and a TLS record split instead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seqovl и сырые TCP-поля недоступны через SOCKS5; вместо них профиль использует два сплита и разделение TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "seqovl and the fake TLS blob are replaced by disorder and two split points." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seqovl и фейковый TLS-блок заменены беспорядком и двумя точками сплита."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "seqovl is unavailable; the first-byte split and the TLS record split carry the profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seqovl недоступен; профиль держится на сплите первого байта и разделении TLS-записи."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "seqovl is unavailable; the two split points stay." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seqovl недоступен; две точки сплита сохранены."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "syndata plus a multisplit in the domain; on iOS it becomes a wide split with a TLS record." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "syndata плюс мультисплит в домене; на iOS это широкий сплит с TLS-записью."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "syndata sends data in the SYN and cannot run through SOCKS5." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "syndata отправляет данные в SYN и не работает через SOCKS5."
+          }
+        }
+      },
+      "comment" : "Import note"
+    },
+    "syndata sends data in the SYN, which a SOCKS proxy cannot do; the split still keeps the name out of the first segment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "syndata отправляет данные в SYN, чего не может SOCKS-прокси; сплит всё равно не даёт фильтру увидеть имя в первом сегменте."
+          }
+        }
+      },
+      "comment" : "Preset catalog text"
+    },
+    "tpws" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tpws"
+          }
+        }
+      },
+      "comment" : "technical label"
     },
     "tpws accepts these flags." : {
       "extractionState" : "manual",
@@ -16953,6 +19677,18 @@
         }
       }
     },
+    "tpws flags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Флаги tpws"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
     "tpws writes a line for every connection." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17046,6 +19782,30 @@
           }
         }
       }
+    },
+    "zapret" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zapret"
+          }
+        }
+      },
+      "comment" : "Interface text"
+    },
+    "zapret command" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команда zapret"
+          }
+        }
+      },
+      "comment" : "Interface text"
     },
     "zapret license" : {
       "extractionState" : "manual",

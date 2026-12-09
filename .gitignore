@@ -1,8 +1,12 @@
 .DS_Store
 *.xcodeproj/
+*.xcworkspace/
 build/
 Native/build/
 DerivedData/
+.swiftpm/
 *.ipa
+*.dSYM
+xcuserdata/
 .claude/
 CLAUDE.md

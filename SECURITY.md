@@ -1,15 +1,12 @@
 # Security policy
 
-ZapretiOS runs a VPN extension that sees every app's traffic on your iPhone. Security reports are taken seriously.
+Zapret for iOS runs a VPN extension that sees every app's traffic on the iPhone. Security reports are taken seriously.
 
 ## Reporting a vulnerability
 
-**Please do not open a public issue.** Report it privately instead:
+**Please do not open a public issue.** Use the repository's private security advisory form (GitHub → Security → Report a vulnerability), or contact the maintainer privately.
 
-1. Go to the [Security tab](https://github.com/gorlev/Zapret-iOS/security) of this repository.
-2. Click **Report a vulnerability**.
-
-Include what you found, the steps to reproduce it, the ZapretiOS version or commit, and your iOS version. You will get a reply as soon as possible. The fix is published before the details are made public, and you are credited in the release notes unless you prefer not to be.
+Include what you found, the steps to reproduce it, the app version or commit, and your iOS version. You will get a reply as soon as possible. The fix is published before the details are made public, and you are credited in the release notes unless you prefer not to be.
 
 ## Supported versions
 
@@ -20,6 +17,7 @@ Only the latest commit on the default branch receives security fixes.
 Especially welcome:
 
 - **The tunnel extension** (`Tunnel/`): traffic sent somewhere it should not go, or leaking around the tunnel while the bypass is on.
+- **The UDP relay** (`Tunnel/UDPRelay.c`): a malformed SOCKS5 datagram that crashes the extension, unbounded memory, or a reply sent to the wrong peer.
 - **Network sharing**: the shared SOCKS5 listener reachable from outside the local Wi-Fi network, or still listening after sharing is turned off.
 - **Local data**: site lists, settings, or logs exposed to other apps.
 

@@ -38,7 +38,7 @@ NEPacketTunnelProvider (ZapretTunnel)
 Ключевое отличие от исходного Zapret-iOS: **UDP больше не выбрасывается**. Новый
 лёгкий C-слой `ZapretUDPRelay` принимает SOCKS5 UDP ASSOCIATE от hev и умеет:
 - пропускать UDP напрямую (Discord, игры, DNS-фолбэки);
-- подмешивать фейковые QUIC/STUN/Discord/Game-пакеты с настраиваемым TTL и числом повторов;
+- подмешивать фейковые QUIC/Discord/Game-пакеты с настраиваемым TTL и числом повторов;
 - блокировать UDP/443, чтобы приложения перешли на TCP;
 - добавлять QUIC padding (`udplen`) для обхода фильтров по длине.
 
@@ -84,7 +84,7 @@ tpws умеет через обычные сокеты, доступно без 
 
 ## 5. Интерфейс
 
-iPhone: 5 вкладок; iPad: sidebar. iOS 26 — Liquid Glass, iOS 18/25 — материалы.
+iPhone: 4 вкладки + лист «Подбор»; iPad: sidebar. iOS 26 — Liquid Glass, iOS 18/25 — материалы.
 
 1. **Обзор** — большая кнопка включения, аптайм, соединения, сайты, активная
    стратегия, режим сайтов, DNS, статус UDP (QUIC/Discord), проверка сайта,
@@ -120,7 +120,7 @@ iPhone: 5 вкладок; iPad: sidebar. iOS 26 — Liquid Glass, iOS 18/25 — 
 ## 7. Сборка и поставка
 
 - `project.yml` (XcodeGen), цели: App, Tunnel, Widgets, Tests.
-- `tools/build-native.sh` — tpws + hev + UDP relay для device/simulator, с кэшем.
+- `tools/build-native.sh` — tpws + hev для device/simulator (arm64 + x86_64 simulator), с кэшем; UDP relay собирает Xcode в target туннеля.
 - `tools/build-ipa.sh` — подписанная IPA, `--install`.
 - `tools/build-sideload-ipa.sh` — ad-hoc IPA для AltStore/Feather/Sideloadly.
 - GitHub Actions: сборка симулятора, тесты, проверка локализаций, артефакт IPA.

@@ -37,7 +37,9 @@ public nonisolated enum NetworkShare {
     /// (utun, ipsec, ppp) and bridges are skipped: devices on the LAN cannot reach them.
     public static func choose(from addresses: [Address], preferred: String?) -> Address? {
         let usable = addresses.filter { address in
-            isShareable(address.ip) && !["utun", "ipsec", "ppp", "lo", "bridge", "awdl", "llw"].contains { address.interface.hasPrefix($0) }
+            isShareable(address.ip) && !["utun", "ipsec", "ppp", "lo", "bridge", "awdl", "llw", "pdp_ip", "wwan", "cell"].contains {
+                address.interface.hasPrefix($0)
+            }
         }
         if let preferred, let match = usable.first(where: { $0.interface == preferred }) { return match }
         return usable.first { $0.interface.hasPrefix("en") } ?? usable.first

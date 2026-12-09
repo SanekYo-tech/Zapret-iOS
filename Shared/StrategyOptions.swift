@@ -195,7 +195,7 @@ extension StrategyOptions {
 }
 
 /// Splits a command line on spaces, keeping quoted parts together.
-public enum CommandLineWords {
+public nonisolated enum CommandLineWords {
     public static func split(_ line: String) -> [String] {
         var words: [String] = []
         var current = ""
@@ -220,7 +220,7 @@ public enum CommandLineWords {
 }
 
 fileprivate extension String {
-    var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
+    nonisolated var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
     /// "1, midsld" -> "1,midsld"
-    var compact: String { filter { !$0.isWhitespace } }
+    nonisolated var compact: String { filter { !$0.isWhitespace } }
 }

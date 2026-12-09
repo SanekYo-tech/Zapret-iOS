@@ -101,7 +101,6 @@ struct AddSubscriptionSheet: View {
         address = list.url.absoluteString
         name = list.name
         kind = list.kind
-        excluded = false
         error = nil
         addressFocused = false
     }

@@ -6,6 +6,7 @@ struct LogPage: View {
     @State private var filter = ""
     @State private var errorsOnly = false
     @State private var source: Source = .tpws
+    @State private var follow = true
 
     enum Source: Hashable { case tpws, tunnel }
 
@@ -13,6 +14,22 @@ struct LogPage: View {
         model.logLines.filter { line in
             (!errorsOnly || line.kind == .error)
                 && (filter.isEmpty || line.text.localizedCaseInsensitiveContains(filter))
+        }
+    }
+
+    private var tunnelLines: [String] {
+        model.tunnelLog.filter { line in
+            (!errorsOnly || line.localizedCaseInsensitiveContains("error")
+                || line.localizedCaseInsensitiveContains("failed")
+                || line.localizedCaseInsensitiveContains("cannot"))
+                && (filter.isEmpty || line.localizedCaseInsensitiveContains(filter))
+        }
+    }
+
+    private var visibleText: String {
+        switch source {
+        case .tpws: lines.map(\.text).joined(separator: "\n")
+        case .tunnel: tunnelLines.joined(separator: "\n")
         }
     }
 
@@ -31,24 +48,34 @@ struct LogPage: View {
                                 .font(.caption.monospaced())
                                 .foregroundStyle(color(line.kind))
                                 .textSelection(.enabled)
-                                .listRowInsets(EdgeInsets(top: 2, leading: Space.lg, bottom: 2, trailing: Space.lg))
+                                .listRowInsets(EdgeInsets(top: 6, leading: Space.lg, bottom: 6, trailing: Space.lg))
                                 .id(line.id)
                         }
                         .listStyle(.plain)
                         .onChange(of: model.logLines.count) {
-                            if let last = lines.last { proxy.scrollTo(last.id, anchor: .bottom) }
+                            guard follow, let last = lines.last else { return }
+                            proxy.scrollTo(last.id, anchor: .bottom)
                         }
                     }
                 }
             case .tunnel:
-                List(model.tunnelLog.indices, id: \.self) { i in
-                    Text(model.tunnelLog[i]).font(.caption.monospaced()).textSelection(.enabled)
+                if tunnelLines.isEmpty {
+                    ContentUnavailableView("Nothing yet", systemImage: "text.alignleft",
+                                           description: Text("The tunnel writes a line when it starts, stops, or fails."))
+                } else {
+                    List(tunnelLines.indices, id: \.self) { i in
+                        Text(tunnelLines[i])
+                            .font(.caption.monospaced())
+                            .textSelection(.enabled)
+                            .listRowInsets(EdgeInsets(top: 6, leading: Space.lg, bottom: 6, trailing: Space.lg))
+                    }
+                    .listStyle(.plain)
                 }
-                .listStyle(.plain)
             }
         }
-        .searchable(text: $filter, prompt: "Filter by site or text")
+        .searchable(text: $filter, prompt: "Search the log")
         .navigationTitle("Log")
+        .settingsButton()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -61,12 +88,15 @@ struct LogPage: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
+                    Toggle("Follow New Lines", systemImage: "arrow.down.to.line", isOn: $follow)
                     Toggle("Errors Only", systemImage: "exclamationmark.triangle", isOn: $errorsOnly)
                     Button("Copy Command", systemImage: "doc.on.doc") {
                         UIPasteboard.general.string = (try? TunnelConfig.load())?.tpwsArguments.joined(separator: " ")
                     }
-                    ShareLink(item: model.logLines.map(\.text).joined(separator: "\n"))
-                    Button("Clear", systemImage: "trash", role: .destructive) { model.clearLog() }
+                    ShareLink(item: visibleText)
+                    Button("Clear", systemImage: "trash", role: .destructive) {
+                        if source == .tpws { model.clearLog() } else { model.clearTunnelLog() }
+                    }
                 }
             }
         }

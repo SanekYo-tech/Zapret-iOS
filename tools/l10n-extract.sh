@@ -10,8 +10,8 @@ dd="$repo/build/L10N-DD"
 cd "$repo"
 xcodegen generate >/dev/null
 rm -rf "$dd/Build/Intermediates.noindex"
-xcodebuild -project ZapretiOS.xcodeproj -scheme ZapretiOS -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath "$dd" \
+xcodebuild -project Zapret.xcodeproj -scheme Zapret -sdk iphonesimulator \
+  -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=latest' -derivedDataPath "$dd" \
   CODE_SIGNING_ALLOWED=NO SWIFT_EMIT_LOC_STRINGS=YES build 2>&1 | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
 python3 "$here/l10n_extract.py" "$dd/Build/Intermediates.noindex"
 python3 "$here/l10n.py" status || true

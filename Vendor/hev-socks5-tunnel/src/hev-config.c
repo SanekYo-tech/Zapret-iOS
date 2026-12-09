@@ -231,6 +231,7 @@ hev_config_parse_socks5 (yaml_document_t *doc, yaml_node_t *base)
     static char _pass[256];
     const char *addr = NULL;
     const char *port = NULL;
+    const char *udp_port = NULL;
     const char *udpm = NULL;
     const char *udpa = NULL;
     const char *user = NULL;
@@ -262,6 +263,8 @@ hev_config_parse_socks5 (yaml_document_t *doc, yaml_node_t *base)
 
         if (0 == strcmp (key, "port"))
             port = value;
+        else if (0 == strcmp (key, "udp-port"))
+            udp_port = value;
         else if (0 == strcmp (key, "address"))
             addr = value;
         else if (0 == strcmp (key, "udp"))
@@ -297,6 +300,17 @@ hev_config_parse_socks5 (yaml_document_t *doc, yaml_node_t *base)
 
     strncpy (srv.addr, addr, 256 - 1);
     srv.port = strtoul (port, NULL, 10);
+    if (udp_port) {
+        char *end = NULL;
+        unsigned long value = strtoul (udp_port, &end, 10);
+        if (!end || *end != '\0' || value == 0 || value > 65535) {
+            fprintf (stderr, "Invalid socks5.udp-port: %s\n", udp_port);
+            return -1;
+        }
+        srv.udp_port = (unsigned short)value;
+    } else {
+        srv.udp_port = 0;
+    }
 
     if (pipe && (strcasecmp (pipe, "true") == 0))
         srv.pipeline = 1;

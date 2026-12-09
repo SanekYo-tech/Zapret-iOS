@@ -22,11 +22,8 @@ struct OverviewPage: View {
         .navigationTitle("Overview")
         .navigationBarTitleDisplayMode(.inline)
         .settingsButton()
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(model.isOn ? String(localized: "Turn Off") : String(localized: "Turn On"),
-                       systemImage: model.isOn ? "stop.fill" : "play.fill") { model.toggle() }
-            }
+        .navigationDestination(for: Preset.self) { preset in
+            StrategyDetailPage(preset: preset)
         }
     }
 }
@@ -67,9 +64,16 @@ private struct Hero: View {
 
     private var subline: String {
         switch model.state {
-        case .stopped: String(localized: "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.")
-        case .starting, .stopping: String(localized: "Setting up the local VPN and tpws.")
-        case .running: String(localized: "Every app goes through tpws with \(model.activeStrategy.name). Nothing leaves this iPhone through a server.")
+        case .stopped:
+            String(localized: "Tap the button. Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN.")
+        case .starting, .stopping:
+            String(localized: "Setting up the local VPN and tpws.")
+        case .running:
+            if model.scope == .listOnly {
+                String(localized: "Only the \(model.includeSites.filter(\.isEnabled).count) sites in My list go through tpws. Everything else opens directly.")
+            } else {
+                String(localized: "Apps' TCP traffic goes through tpws with \(model.activeStrategy.name). There is no proxy server.")
+            }
         case .failed(let message): message
         }
     }
@@ -118,7 +122,7 @@ struct PowerButton: View {
         .sensoryFeedback(.impact(weight: .medium), trigger: isOn)
         .animation(reduceMotion ? nil : .spring(duration: 0.35), value: state)
         .accessibilityLabel(isOn ? String(localized: "Turn bypass off") : String(localized: "Turn bypass on"))
-        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityValue(Text(isOn ? String(localized: "On") : String(localized: "Off")))
     }
 
     private var isOn: Bool { state == .running || state == .starting }
@@ -130,10 +134,12 @@ struct PowerButton: View {
 
 /// Shrinks a little while pressed, in place of the Mac's hover.
 private struct PressScale: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.96 : 1)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .scaleEffect(reduceMotion ? 1 : (configuration.isPressed ? 0.96 : 1))
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
 
@@ -143,15 +149,61 @@ private struct StatsRow: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(spacing: Space.md) {
-            TimelineView(.periodic(from: .now, by: 1)) { context in
-                StatTile(title: "Running for", symbol: "clock",
-                         value: model.startedAt.map { Uptime.format(context.date.timeIntervalSince($0)) } ?? "—")
+        VStack(spacing: Space.sm) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: Space.md)],
+                      spacing: Space.md) {
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    StatTile(title: "Running for", symbol: "clock",
+                             value: model.startedAt.map { Uptime.format(context.date.timeIntervalSince($0)) } ?? "—")
+                }
+                StatTile(title: "Connections", symbol: "arrow.left.arrow.right",
+                         value: model.isOn ? model.connections.formatted() : "—")
+                StatTile(title: "Sites seen", symbol: "globe",
+                         value: model.isOn ? model.hostsSeen.count.formatted() : "—")
             }
-            StatTile(title: "Connections", symbol: "arrow.left.arrow.right",
-                     value: model.isOn ? model.connections.formatted() : "—")
-            StatTile(title: "Sites seen", symbol: "globe",
-                     value: model.isOn ? model.hostsSeen.count.formatted() : "—")
+            if model.isOn, model.udpMode != .off {
+                UDPStatusPill(mode: model.udpMode, quicFake: model.udpConfig.quicFake)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+    }
+}
+
+/// A quiet reminder that UDP is still handled while the bypass is on.
+private struct UDPStatusPill: View {
+    let mode: UDPMode
+    var quicFake = true
+
+    var body: some View {
+        HStack(spacing: 5) {
+            Image(systemName: symbol)
+                .font(.caption2.weight(.semibold))
+                .accessibilityHidden(true)
+            Text(title)
+        }
+        .font(.caption2.weight(.medium))
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 9)
+        .padding(.vertical, 4)
+        .background(.fill.tertiary, in: Capsule())
+        .accessibilityElement(children: .combine)
+    }
+
+    private var symbol: String {
+        switch mode {
+        case .fake: "bolt.horizontal.circle"
+        case .blockQuic: "nosign"
+        case .direct: "arrow.right"
+        case .off: "xmark.circle"
+        }
+    }
+
+    private var title: LocalizedStringKey {
+        switch mode {
+        case .fake: return quicFake ? "QUIC fake" : "UDP fake"
+        case .blockQuic: return "QUIC blocked"
+        case .direct: return "UDP direct"
+        case .off: return "UDP off"
         }
     }
 }
@@ -186,23 +238,32 @@ private struct StatTile: View {
 
 private struct SetupCard: View {
     @Environment(AppModel.self) private var model
+    @State private var showPicker = false
 
     private var includeCount: Int { model.includeSites.filter(\.isEnabled).count }
+
+    private var activePreset: Preset? {
+        if case .preset(let id) = model.selection { return Preset.with(id: id) }
+        return nil
+    }
 
     var body: some View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 0) {
             CardRow(title: "Strategy", symbol: "slider.horizontal.3",
                     caption: String(localized: "How tpws changes your traffic so the filter cannot read it.")) {
-                Menu {
-                    StrategyPicker(selection: $model.selection, custom: model.customStrategies)
-                } label: {
-                    HStack(spacing: Space.xs) {
-                        Text(model.activeStrategy.name).lineLimit(1)
-                        Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+                if let activePreset {
+                    NavigationLink(value: activePreset) {
+                        StrategyRowLabel(name: model.activeStrategy.name, symbol: "chevron.right")
                     }
-                    .font(.callout.weight(.medium))
-                    .foregroundStyle(Palette.accentText)
+                    .buttonStyle(.plain)
+                } else {
+                    Button {
+                        showPicker = true
+                    } label: {
+                        StrategyRowLabel(name: model.activeStrategy.name, symbol: "chevron.up.chevron.down")
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             Divider().padding(.leading, 52)
@@ -220,17 +281,61 @@ private struct SetupCard: View {
                 .fixedSize()
             }
             Divider().padding(.leading, 52)
-            CardRow(title: "Encrypted DNS", symbol: "lock.shield",
-                    caption: String(localized: "Looks up site names over HTTPS, so DNS blocks do not apply.")) {
-                Picker("Encrypted DNS", selection: $model.dns) {
-                    Text("Cloudflare").tag(DNSChoice.cloudflare)
-                    Text("Google").tag(DNSChoice.google)
+            CardRow(title: "DNS", symbol: "lock.shield",
+                    caption: "\(model.dns.detail) · \(String(localized: "DNS queries go through the tunnel."))") {
+                Menu {
+                    Picker("DNS", selection: $model.dns) {
+                        ForEach(DNSChoice.allCases) { choice in
+                            Text(choice.title).tag(choice)
+                        }
+                    }
+                } label: {
+                    MenuLabel(title: model.dns.title)
                 }
-                .labelsHidden()
-                .fixedSize()
+            }
+            Divider().padding(.leading, 52)
+            CardRow(title: "UDP / QUIC", symbol: "bolt.horizontal.circle",
+                    caption: model.udpMode.detail) {
+                Menu {
+                    Picker("UDP / QUIC", selection: $model.udpMode) {
+                        ForEach(UDPMode.allCases) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+                } label: {
+                    MenuLabel(title: model.udpMode.title)
+                }
             }
         }
         .card()
+        .sheet(isPresented: $showPicker) { StrategyPickerSheet() }
+    }
+}
+
+private struct StrategyRowLabel: View {
+    let name: String
+    let symbol: String
+
+    var body: some View {
+        HStack(spacing: Space.xs) {
+            Text(name).lineLimit(1)
+            Image(systemName: symbol).font(.caption2.weight(.semibold))
+        }
+        .font(.callout.weight(.medium))
+        .foregroundStyle(Palette.accentText)
+    }
+}
+
+private struct MenuLabel: View {
+    let title: String
+
+    var body: some View {
+        HStack(spacing: Space.xs) {
+            Text(title).lineLimit(1)
+            Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+        }
+        .font(.callout.weight(.medium))
+        .foregroundStyle(Palette.accentText)
     }
 }
 
@@ -284,6 +389,7 @@ private struct CheckCard: View {
                     .autocorrectionDisabled()
                     .submitLabel(.go)
                     .onSubmit(check)
+                    .accessibilityLabel("Site address")
                 Button("Check", action: check)
                     .buttonStyle(.borderedProminent)
                     .disabled(checking || address.isEmpty)
@@ -299,8 +405,7 @@ private struct CheckCard: View {
                         .buttonStyle(.bordered)
                 }
             }
-            Text(model.isOn ? String(localized: "Opens the address through the bypass.")
-                            : String(localized: "The bypass is off: this opens the address directly."))
+            Text(checkCaption)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -310,6 +415,16 @@ private struct CheckCard: View {
         #if DEBUG
         .onAppear { if FinderSample.current != nil { showFinder = true } }
         #endif
+    }
+
+    private var checkCaption: String {
+        if !model.isOn {
+            return String(localized: "The bypass is off: the site opens directly.")
+        }
+        if model.scope == .listOnly {
+            return String(localized: "My list only: a site outside it opens directly.")
+        }
+        return String(localized: "The site opens through the bypass.")
     }
 
     private func check() {
@@ -336,7 +451,7 @@ enum SiteCheck {
             let (_, response) = try await URLSession(configuration: .ephemeral).data(for: request)
             let ms = Int(Date.now.timeIntervalSince(start) * 1000)
             let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-            return Result(ok: true, text: String(localized: "Opened in \(ms) ms (HTTP \(code))."))
+            return Result(ok: true, text: String(localized: "Server answered in \(ms) ms (HTTP \(code))."))
         } catch {
             return Result(ok: false, text: error.localizedDescription)
         }

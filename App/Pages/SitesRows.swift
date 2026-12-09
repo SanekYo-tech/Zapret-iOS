@@ -9,7 +9,7 @@ struct SiteRow: View {
     var body: some View {
         HStack(spacing: Space.md) {
             if !editing {
-                CheckBox(isOn: entry.isEnabled, action: toggle)
+                CheckBox(isOn: entry.isEnabled, label: entry.domain, action: toggle)
             }
             Image(systemName: entry.isExcluded ? "hand.raised" : entry.isAddress ? "number" : "globe")
                 .foregroundStyle(entry.isEnabled ? AnyShapeStyle(Palette.accentText) : AnyShapeStyle(.tertiary))
@@ -30,7 +30,7 @@ struct SubscriptionRow: View {
 
     var body: some View {
         HStack(spacing: Space.md) {
-            CheckBox(isOn: subscription.isEnabled) {
+            CheckBox(isOn: subscription.isEnabled, label: subscription.displayName) {
                 model.setSubscriptionEnabled(subscription, !subscription.isEnabled)
             }
             Image(systemName: subscription.kind == .addresses ? "number" : "link")
@@ -116,15 +116,19 @@ struct AutoSiteRow: View {
 /// The Mac's checkbox, as a tappable square.
 private struct CheckBox: View {
     let isOn: Bool
+    let label: String
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Image(systemName: isOn ? "checkmark.square.fill" : "square")
                 .font(.title3)
-                .foregroundStyle(isOn ? AnyShapeStyle(Palette.accent) : AnyShapeStyle(.tertiary))
+                .foregroundStyle(isOn ? AnyShapeStyle(Palette.accent) : AnyShapeStyle(.secondary))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
-        .accessibilityLabel(isOn ? "Turn off" : "Turn on")
+        .accessibilityLabel(label)
+        .accessibilityValue(Text(isOn ? String(localized: "On") : String(localized: "Off")))
     }
 }

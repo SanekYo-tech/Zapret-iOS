@@ -32,21 +32,21 @@ struct Theme: Identifiable, Hashable {
 
     /// The default. On the Mac "System" follows the Mac's accent; on iOS it is the
     /// app's own Petrol, the top of the icon's petrol-to-navy gradient.
-    static let petrol = Theme(id: "petrol", name: "Petrol", shades: .init(light: 0x5CC8DA, base: 0x0B7285, deep: 0x095868),
+    static let petrol = Theme(id: "petrol", name: String(localized: "Petrol", bundle: .main), shades: .init(light: 0x5CC8DA, base: 0x0B7285, deep: 0x095868),
                               gradientEnd: 0x0D1A47)
 
     static let all: [Theme] = [
         petrol,
-        Theme(id: "blue", name: "Blue", shades: .init(light: 0x7CC0FF, base: 0x0A84FF, deep: 0x0064D2)),
-        Theme(id: "indigo", name: "Indigo", shades: .init(light: 0xA5ADFF, base: 0x5E6AD2, deep: 0x4650B8)),
-        Theme(id: "violet", name: "Violet", shades: .init(light: 0xB9A6FF, base: 0x7B5CFF, deep: 0x6342E6)),
-        Theme(id: "pink", name: "Pink", shades: .init(light: 0xFF9CCB, base: 0xE84A93, deep: 0xC0306F)),
-        Theme(id: "red", name: "Red", shades: .init(light: 0xFF8A9A, base: 0xE11D48, deep: 0xBE123C)),
-        Theme(id: "orange", name: "Orange", shades: .init(light: 0xFFB87A, base: 0xF97316, deep: 0xC2410C)),
-        Theme(id: "yellow", name: "Yellow", shades: .init(light: 0xFFE17A, base: 0xF5B800, deep: 0x946800), darkText: true),
-        Theme(id: "mint", name: "Mint", shades: .init(light: 0x8EEBC4, base: 0x2BC48A, deep: 0x0F7A55), darkText: true),
-        Theme(id: "teal", name: "Teal", shades: .init(light: 0x8BE9F5, base: 0x06B6D4, deep: 0x0E7490), darkText: true),
-        Theme(id: "graphite", name: "Graphite", shades: .init(light: 0xC7C7CC, base: 0x7C7C84, deep: 0x55555C)),
+        Theme(id: "blue", name: String(localized: "Blue", bundle: .main), shades: .init(light: 0x7CC0FF, base: 0x0A84FF, deep: 0x0064D2)),
+        Theme(id: "indigo", name: String(localized: "Indigo", bundle: .main), shades: .init(light: 0xA5ADFF, base: 0x5E6AD2, deep: 0x4650B8)),
+        Theme(id: "violet", name: String(localized: "Violet", bundle: .main), shades: .init(light: 0xB9A6FF, base: 0x7B5CFF, deep: 0x6342E6)),
+        Theme(id: "pink", name: String(localized: "Pink", bundle: .main), shades: .init(light: 0xFF9CCB, base: 0xE84A93, deep: 0xC0306F)),
+        Theme(id: "red", name: String(localized: "Red", bundle: .main), shades: .init(light: 0xFF8A9A, base: 0xE11D48, deep: 0xBE123C)),
+        Theme(id: "orange", name: String(localized: "Orange", bundle: .main), shades: .init(light: 0xFFB87A, base: 0xF97316, deep: 0xC2410C)),
+        Theme(id: "yellow", name: String(localized: "Yellow", bundle: .main), shades: .init(light: 0xFFE17A, base: 0xF5B800, deep: 0x946800), darkText: true),
+        Theme(id: "mint", name: String(localized: "Mint", bundle: .main), shades: .init(light: 0x8EEBC4, base: 0x2BC48A, deep: 0x0F7A55), darkText: true),
+        Theme(id: "teal", name: String(localized: "Teal", bundle: .main), shades: .init(light: 0x8BE9F5, base: 0x06B6D4, deep: 0x0E7490), darkText: true),
+        Theme(id: "graphite", name: String(localized: "Graphite", bundle: .main), shades: .init(light: 0xC7C7CC, base: 0x7C7C84, deep: 0x55555C)),
     ]
 }
 

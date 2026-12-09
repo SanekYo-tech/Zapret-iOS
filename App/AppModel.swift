@@ -3,7 +3,7 @@ import NetworkExtension
 import Observation
 
 /// One site in My list or Never Touch.
-struct SiteEntry: Codable, Identifiable, Hashable {
+nonisolated struct SiteEntry: Codable, Identifiable, Hashable {
     var domain: String
     var isEnabled = true
     var isExcluded = false
@@ -32,6 +32,14 @@ final class AppModel {
     var customStrategies: [CustomStrategy] { didSet { CustomStrategy.save(customStrategies) } }
     var scope: Scope { didSet { save(); restartIfRunning() } }
     var dns: DNSChoice { didSet { save(); restartIfRunning() } }
+    /// UDP / QUIC handling. The extension starts ZapretUDPRelay for everything
+    /// except `.off`.
+    var udpMode: UDPMode { didSet { save(); restartIfRunning() } }
+    var udpTTL: Int { didSet { save(); restartIfRunning() } }
+    var udpRepeats: Int { didSet { save(); restartIfRunning() } }
+    var quicPadding: Bool { didSet { save(); restartIfRunning() } }
+    var discordVoice: Bool { didSet { save(); restartIfRunning() } }
+    var gameFilter: Bool { didSet { save(); restartIfRunning() } }
     var sites: [SiteEntry] { didSet { save() } }
     /// Subscriptions, the automatic list, and undo for the Sites page.
     let lists = SiteLists()
@@ -44,6 +52,7 @@ final class AppModel {
     private var logOffset: UInt64 = 0
     private var nextLineID = 0
     private var restartPending = false
+    private var restartToken = 0
     private var loadTask: Task<Void, Never>?
 
     var preset: Preset { Preset.with(id: presetID) ?? Preset.all[0] }
@@ -57,6 +66,12 @@ final class AppModel {
         customStrategies = CustomStrategy.load(from: d)
         scope = d.string(forKey: "scope").flatMap(Scope.init) ?? .allSites
         dns = d.string(forKey: "dns").flatMap(DNSChoice.init) ?? .cloudflare
+        udpMode = d.string(forKey: "udpMode").flatMap(UDPMode.init) ?? .fake
+        udpTTL = d.object(forKey: "udpTTL") as? Int ?? 8
+        udpRepeats = d.object(forKey: "udpRepeats") as? Int ?? 6
+        quicPadding = d.object(forKey: "quicPadding") as? Bool ?? false
+        discordVoice = d.object(forKey: "discordVoice") as? Bool ?? true
+        gameFilter = d.object(forKey: "gameFilter") as? Bool ?? false
         if let data = d.data(forKey: "sites"), let saved = try? JSONDecoder().decode([SiteEntry].self, from: data) {
             sites = saved
         } else {
@@ -65,6 +80,9 @@ final class AppModel {
         }
         lists.onChange = { [weak self] in self?.restartIfRunning() }
         loadTask = Task { await loadManager() }
+        Task {
+            if await FlowsealLists.updateIfDue() { lists.onChange() }
+        }
         #if DEBUG
         // Screenshots for the README: ZAPRET_DEMO=on shows a running bypass
         // with sample counts, since the VPN cannot run in the simulator.
@@ -84,7 +102,33 @@ final class AppModel {
         d.set(presetID, forKey: "presetID")
         d.set(scope.rawValue, forKey: "scope")
         d.set(dns.rawValue, forKey: "dns")
+        d.set(udpMode.rawValue, forKey: "udpMode")
+        d.set(udpTTL, forKey: "udpTTL")
+        d.set(udpRepeats, forKey: "udpRepeats")
+        d.set(quicPadding, forKey: "quicPadding")
+        d.set(discordVoice, forKey: "discordVoice")
+        d.set(gameFilter, forKey: "gameFilter")
         d.set(try? JSONEncoder().encode(sites), forKey: "sites")
+    }
+
+    /// The UDP settings sent to the tunnel. A built-in profile can turn a
+    /// fake off (the HTTP-only presets do), while the global switches stay in
+    /// charge of everything the profile leaves on.
+    var udpConfig: UDPConfig {
+        var c = UDPConfig()
+        c.mode = udpMode
+        c.ttl = udpTTL
+        c.repeats = udpRepeats
+        c.quicPadding = quicPadding
+        c.discordVoice = discordVoice
+        c.gameFilter = gameFilter
+        c.gameIPSetFile = "ipset.txt"
+        if let preset = activePreset {
+            c.quicFake = preset.udp.quicFake
+            c.discordVoice = c.discordVoice && preset.udp.discordVoice
+            c.quicPadding = c.quicPadding || preset.udp.quicPadding
+        }
+        return c
     }
 
     // MARK: - The switch
@@ -94,6 +138,8 @@ final class AppModel {
     }
 
     func start() async {
+        restartPending = false
+        restartToken += 1
         state = .starting
         do {
             try writeConfig()
@@ -105,6 +151,8 @@ final class AppModel {
     }
 
     func stop() async {
+        restartPending = false
+        restartToken += 1
         await BypassControl.stop(manager)
     }
 
@@ -118,21 +166,29 @@ final class AppModel {
     func restartIfRunning() {
         guard state == .running else { return }
         restartPending = true
-        manager?.connection.stopVPNTunnel()
+        restartToken += 1
+        Task { await BypassControl.stop(manager) }
     }
 
     private func writeConfig() throws {
         if let trialArguments { return try writeTrialConfig(trialArguments) }
         let files = try writeListFiles()
-        try TunnelConfig(strategy: activeStrategy.arguments, scope: scope, dns: dns,
-                         hasHostlist: files.hasHostlist, hasExcludes: files.hasExcludes, lists: files.lists).save()
+        try TunnelConfig(strategy: activeStrategy.arguments,
+                         googleStrategy: activeStrategy.googleArguments,
+                         scope: scope, dns: dns,
+                         hasHostlist: files.hasHostlist, hasExcludes: files.hasExcludes,
+                         lists: files.lists, udp: udpConfig).save()
     }
 
     // MARK: - The VPN configuration
 
     private func loadManager() async {
         let managers = (try? await NETunnelProviderManager.loadAllFromPreferences()) ?? []
-        if let existing = managers.first { adopt(existing) }
+        if let existing = managers.first(where: {
+            ($0.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == AppGroup.tunnelBundleID
+        }) {
+            adopt(existing)
+        }
     }
 
     /// The saved VPN configuration, created the first time. Saving it the first
@@ -181,7 +237,14 @@ final class AppModel {
             stopLogTail()
             if restartPending {
                 restartPending = false
-                Task { await start() }
+                let token = restartToken
+                // Let the extension process finish its 0.5 s exit before the
+                // next start, so tpws gets a fresh process.
+                Task {
+                    try? await Task.sleep(for: .seconds(1))
+                    guard self.restartToken == token else { return }
+                    await start()
+                }
                 return
             }
             // Find a Strategy reports a trial that did not start itself.
@@ -247,12 +310,23 @@ final class AppModel {
     }
 
     private func readTunnelLog() {
-        guard let text = try? String(contentsOf: AppGroup.tunnelLogURL, encoding: .utf8) else { return }
+        guard let handle = try? FileHandle(forReadingFrom: AppGroup.tunnelLogURL) else { return }
+        defer { try? handle.close() }
+        let size = (try? handle.seekToEnd()) ?? 0
+        let keep: UInt64 = 1024 * 1024
+        if size > keep { try? handle.seek(toOffset: size - keep) } else { try? handle.seek(toOffset: 0) }
+        guard let data = try? handle.readToEnd(),
+              let text = String(data: data, encoding: .utf8) else { return }
         tunnelLog = text.split(separator: "\n").map(String.init)
     }
 
     func clearLog() {
         logLines = []
+    }
+
+    func clearTunnelLog() {
+        try? Data().write(to: AppGroup.tunnelLogURL)
+        tunnelLog = []
     }
 
     // MARK: - Sites
@@ -269,8 +343,9 @@ final class AppModel {
     }
 
     func removeSites(_ ids: Set<String>) {
+        let before = sites.count
         sites.removeAll { ids.contains($0.id) }
-        restartIfRunning()
+        if sites.count != before { restartIfRunning() }
     }
 
     func toggleSite(_ entry: SiteEntry) {
@@ -375,7 +450,12 @@ final class AppModel {
     }
 
     private func writeTrialConfig(_ arguments: [String]) throws {
-        try TunnelConfig(strategy: arguments, scope: .allSites, dns: dns, hasHostlist: false, hasExcludes: false).save()
+        // The finder tests TLS; keep UDP out of the way so a voice or QUIC
+        // fake cannot make a trial look better or worse than it is.
+        var udp = udpConfig
+        udp.mode = .direct
+        try TunnelConfig(strategy: arguments, scope: .allSites, dns: dns,
+                         hasHostlist: false, hasExcludes: false, udp: udp).save()
     }
 
     /// The saved VPN configuration, without saving it again when it is already set up.
@@ -388,7 +468,7 @@ final class AppModel {
         guard let connection = manager?.connection else { return }
         let stopped: (NEVPNStatus) -> Bool = { $0 == .disconnected || $0 == .invalid }
         guard !stopped(connection.status) else { return }
-        connection.stopVPNTunnel()
+        await BypassControl.stop(manager)
         let deadline = ContinuousClock.now + .seconds(8)
         while ContinuousClock.now < deadline, !stopped(connection.status) { await Self.pause(.milliseconds(100)) }
         // The extension quits half a second after it stops; the next start must get a new process, so a fresh tpws.

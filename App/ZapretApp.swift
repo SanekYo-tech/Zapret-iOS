@@ -3,18 +3,30 @@ import SwiftUI
 @main
 struct ZapretApp: App {
     @State private var model = AppModel()
+    @AppStorage("onboardingDone") private var onboardingDone = false
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
-                .tint(Palette.accent)
-                .task {
-                    WidgetSync.update(model)
-                    if AppPrefs.shared.startOnLaunch { await model.startOnLaunch() }
+            Group {
+                if onboardingDone {
+                    RootView()
+                } else {
+                    OnboardingView()
                 }
-                .onChange(of: model.state) { WidgetSync.update(model) }
-                .onChange(of: model.presetID) { WidgetSync.update(model) }
+            }
+            .environment(model)
+            .tint(Palette.accent)
+            .task {
+                WidgetSync.update(model)
+                if onboardingDone, AppPrefs.shared.startOnLaunch { await model.startOnLaunch() }
+            }
+            .onChange(of: onboardingDone) {
+                if onboardingDone, AppPrefs.shared.startOnLaunch {
+                    Task { await model.startOnLaunch() }
+                }
+            }
+            .onChange(of: model.state) { WidgetSync.update(model) }
+            .onChange(of: model.presetID) { WidgetSync.update(model) }
         }
     }
 }

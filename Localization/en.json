@@ -1783,5 +1783,925 @@
     "en": "Turns the Zapret bypass on or off.",
     "where": "Widgets/ZapretWidgets.swift:122",
     "line": ".description(\"Turns the Zapret bypass on or off.\")"
+  },
+  "Classic": {
+    "en": "Classic",
+    "note": "Preset catalog text"
+  },
+  "Experimental": {
+    "en": "Experimental",
+    "note": "Preset catalog text"
+  },
+  "For iOS": {
+    "en": "For iOS",
+    "note": "Preset catalog text"
+  },
+  "iOS": {
+    "en": "iOS",
+    "note": "Preset catalog text"
+  },
+  "Split": {
+    "en": "Split",
+    "note": "Preset catalog text"
+  },
+  "TLS records": {
+    "en": "TLS records",
+    "note": "Preset catalog text"
+  },
+  "Host tricks": {
+    "en": "Host tricks",
+    "note": "Preset catalog text"
+  },
+  "Padding": {
+    "en": "Padding",
+    "note": "Preset catalog text"
+  },
+  "QUIC fake": {
+    "en": "QUIC fake",
+    "note": "Preset catalog text"
+  },
+  "Discord voice": {
+    "en": "Discord voice",
+    "note": "Preset catalog text"
+  },
+  "Game filter": {
+    "en": "Game filter",
+    "note": "Preset catalog text"
+  },
+  "Available on iOS through tpws without changes.": {
+    "en": "Available on iOS through tpws without changes.",
+    "note": "Preset catalog text"
+  },
+  "The base Flowseal profile: split after the first byte, again inside the domain, and a TLS record split at the server name.": {
+    "en": "The base Flowseal profile: split after the first byte, again inside the domain, and a TLS record split at the server name.",
+    "note": "Preset catalog text"
+  },
+  "seqovl and raw TCP fields are not available through SOCKS5; the profile uses two splits and a TLS record split instead.": {
+    "en": "seqovl and raw TCP fields are not available through SOCKS5; the profile uses two splits and a TLS record split instead.",
+    "note": "Preset catalog text"
+  },
+  "Fake TLS and a split of the first byte, the second-level domain, and the middle of the server name.": {
+    "en": "Fake TLS and a split of the first byte, the second-level domain, and the middle of the server name.",
+    "note": "Preset catalog text"
+  },
+  "Fake packets with a timestamp and seqovl need raw packets; disorder and a TLS record split are the closest socket-only equivalents.": {
+    "en": "Fake packets with a timestamp and seqovl need raw packets; disorder and a TLS record split are the closest socket-only equivalents.",
+    "note": "Preset catalog text"
+  },
+  "A split after the second byte and a second split inside the domain.": {
+    "en": "A split after the second byte and a second split inside the domain.",
+    "note": "Preset catalog text"
+  },
+  "The original overlaps sequence numbers (seqovl); iOS sends two normal segments instead.": {
+    "en": "The original overlaps sequence numbers (seqovl); iOS sends two normal segments instead.",
+    "note": "Preset catalog text"
+  },
+  "Replaces the host name with a fake one, then splits around the real server name.": {
+    "en": "Replaces the host name with a fake one, then splits around the real server name.",
+    "note": "Preset catalog text"
+  },
+  "A fake host name cannot be injected into someone else's TLS handshake without raw packets; splitting around the real host name remains.": {
+    "en": "A fake host name cannot be injected into someone else's TLS handshake without raw packets; splitting around the real host name remains.",
+    "note": "Preset catalog text"
+  },
+  "A split at the start and in the domain, followed by disorder and a TLS record split.": {
+    "en": "A split at the start and in the domain, followed by disorder and a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "Several fake ClientHellos and seqovl are replaced by one split, disorder, and a TLS record split.": {
+    "en": "Several fake ClientHellos and seqovl are replaced by one split, disorder, and a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "syndata plus a multisplit in the domain; on iOS it becomes a wide split with a TLS record.": {
+    "en": "syndata plus a multisplit in the domain; on iOS it becomes a wide split with a TLS record.",
+    "note": "Preset catalog text"
+  },
+  "syndata sends data in the SYN, which a SOCKS proxy cannot do; the split still keeps the name out of the first segment.": {
+    "en": "syndata sends data in the SYN, which a SOCKS proxy cannot do; the split still keeps the name out of the first segment.",
+    "note": "Preset catalog text"
+  },
+  "A minimal split after the first byte and a TLS record split at the server name.": {
+    "en": "A minimal split after the first byte and a TLS record split at the server name.",
+    "note": "Preset catalog text"
+  },
+  "seqovl is unavailable; the first-byte split and the TLS record split carry the profile.": {
+    "en": "seqovl is unavailable; the first-byte split and the TLS record split carry the profile.",
+    "note": "Preset catalog text"
+  },
+  "Four split points across the domain and the end of the host name.": {
+    "en": "Four split points across the domain and the end of the host name.",
+    "note": "Preset catalog text"
+  },
+  "The split positions are kept; seqovl is replaced by the TLS record split.": {
+    "en": "The split positions are kept; seqovl is replaced by the TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "Fake TLS packets with a wrong sequence number; on iOS it is disorder plus a TLS record split.": {
+    "en": "Fake TLS packets with a wrong sequence number; on iOS it is disorder plus a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "Wrong sequence numbers are a raw-packet trick; disorder makes the filter see the segments in the wrong order instead.": {
+    "en": "Wrong sequence numbers are a raw-packet trick; disorder makes the filter see the segments in the wrong order instead.",
+    "note": "Preset catalog text"
+  },
+  "Cuts the host out of the ClientHello and sends the rest in disorder.": {
+    "en": "Cuts the host out of the ClientHello and sends the rest in disorder.",
+    "note": "Preset catalog text"
+  },
+  "TCP MD5 signatures are not available; the host is split into its own segment instead.": {
+    "en": "TCP MD5 signatures are not available; the host is split into its own segment instead.",
+    "note": "Preset catalog text"
+  },
+  "The smallest profile: only disorder, no split and no TLS record.": {
+    "en": "The smallest profile: only disorder, no split and no TLS record.",
+    "note": "Preset catalog text"
+  },
+  "Fake packets are replaced by disorder. Try it when every split breaks a site.": {
+    "en": "Fake packets are replaced by disorder. Try it when every split breaks a site.",
+    "note": "Preset catalog text"
+  },
+  "A split after the first byte, an out-of-band byte, and a TLS record split.": {
+    "en": "A split after the first byte, an out-of-band byte, and a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "The OOB byte is sent as a real urgent byte; the fake blobs and seqovl are not reproducible.": {
+    "en": "The OOB byte is sent as a real urgent byte; the fake blobs and seqovl are not reproducible.",
+    "note": "Preset catalog text"
+  },
+  "Host fake split for YouTube, OOB byte for the general list.": {
+    "en": "Host fake split for YouTube, OOB byte for the general list.",
+    "note": "Preset catalog text"
+  },
+  "hostfakesplit is mapped to a host-boundary split; fake packets and seqovl are replaced by OOB and disorder.": {
+    "en": "hostfakesplit is mapped to a host-boundary split; fake packets and seqovl are replaced by OOB and disorder.",
+    "note": "Preset catalog text"
+  },
+  "Host-boundary split for YouTube, OOB byte and TLS record for the other sites.": {
+    "en": "Host-boundary split for YouTube, OOB byte and TLS record for the other sites.",
+    "note": "Preset catalog text"
+  },
+  "The fake host and TLS blob are not injected; the host boundary is split and an OOB byte is used.": {
+    "en": "The fake host and TLS blob are not injected; the host boundary is split and an OOB byte is used.",
+    "note": "Preset catalog text"
+  },
+  "Fake TLS and multidisorder at the first byte and the middle of the domain.": {
+    "en": "Fake TLS and multidisorder at the first byte and the middle of the domain.",
+    "note": "Preset catalog text"
+  },
+  "The two fake packets are replaced by disorder; the split positions stay.": {
+    "en": "The two fake packets are replaced by disorder; the split positions stay.",
+    "note": "Preset catalog text"
+  },
+  "An experimental profile: disorder, a split in the domain, and a TLS record split.": {
+    "en": "An experimental profile: disorder, a split in the domain, and a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "seqovl and the fake TLS blob are replaced by disorder and two split points.": {
+    "en": "seqovl and the fake TLS blob are replaced by disorder and two split points.",
+    "note": "Preset catalog text"
+  },
+  "Fake TLS auto: disorder and two split points, the usual first choice for a stubborn site.": {
+    "en": "Fake TLS auto: disorder and two split points, the usual first choice for a stubborn site.",
+    "note": "Preset catalog text"
+  },
+  "Fake TLS packets need raw packets; disorder plus two splits is the iOS equivalent.": {
+    "en": "Fake TLS packets need raw packets; disorder plus two splits is the iOS equivalent.",
+    "note": "Preset catalog text"
+  },
+  "Disorder with a TLS record split in the middle of the server name.": {
+    "en": "Disorder with a TLS record split in the middle of the server name.",
+    "note": "Preset catalog text"
+  },
+  "The randomized fake ClientHello is replaced by disorder and a TLS record split.": {
+    "en": "The randomized fake ClientHello is replaced by disorder and a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "A first-byte split and a TLS record split in the middle of the server name.": {
+    "en": "A first-byte split and a TLS record split in the middle of the server name.",
+    "note": "Preset catalog text"
+  },
+  "seqovl is unavailable; the two split points stay.": {
+    "en": "seqovl is unavailable; the two split points stay.",
+    "note": "Preset catalog text"
+  },
+  "OOB byte plus a TLS record split in the middle of the server name.": {
+    "en": "OOB byte plus a TLS record split in the middle of the server name.",
+    "note": "Preset catalog text"
+  },
+  "The fake blobs and seqovl are replaced by an OOB byte and two split points.": {
+    "en": "The fake blobs and seqovl are replaced by an OOB byte and two split points.",
+    "note": "Preset catalog text"
+  },
+  "Disorder and a split in the domain; a heavier variant for filters that reassemble quickly.": {
+    "en": "Disorder and a split in the domain; a heavier variant for filters that reassemble quickly.",
+    "note": "Preset catalog text"
+  },
+  "Fake TLS and raw sequence numbers are replaced by disorder.": {
+    "en": "Fake TLS and raw sequence numbers are replaced by disorder.",
+    "note": "Preset catalog text"
+  },
+  "Only a TLS record split for the general list; YouTube gets a host-boundary split.": {
+    "en": "Only a TLS record split for the general list; YouTube gets a host-boundary split.",
+    "note": "Preset catalog text"
+  },
+  "The fake TLS packet is replaced by a TLS record split; YouTube uses the host split.": {
+    "en": "The fake TLS packet is replaced by a TLS record split; YouTube uses the host split.",
+    "note": "Preset catalog text"
+  },
+  "One OOB byte at the server name; the smallest aggressive profile.": {
+    "en": "One OOB byte at the server name; the smallest aggressive profile.",
+    "note": "Preset catalog text"
+  },
+  "The fake packets are replaced by an OOB byte at the server name.": {
+    "en": "The fake packets are replaced by an OOB byte at the server name.",
+    "note": "Preset catalog text"
+  },
+  "Disorder inside the server name with a TLS record split.": {
+    "en": "Disorder inside the server name with a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "The fake packets are replaced by disorder and a TLS record split.": {
+    "en": "The fake packets are replaced by disorder and a TLS record split.",
+    "note": "Preset catalog text"
+  },
+  "For cellular networks and CGNAT: a first-byte split, disorder, a TLS record split, and host case changes.": {
+    "en": "For cellular networks and CGNAT: a first-byte split, disorder, a TLS record split, and host case changes.",
+    "note": "Preset catalog text"
+  },
+  "Written for iOS. Try it when Flowseal profiles work on Wi-Fi but not on cellular.": {
+    "en": "Written for iOS. Try it when Flowseal profiles work on Wi-Fi but not on cellular.",
+    "note": "Preset catalog text"
+  },
+  "A heavy profile; if a site breaks on it, use a simpler one.": {
+    "en": "A heavy profile; if a site breaks on it, use a simpler one.",
+    "note": "Preset catalog text"
+  },
+  "Fake + pass through": {
+    "en": "Fake + pass through",
+    "note": "UDP mode text"
+  },
+  "Pass through": {
+    "en": "Pass through",
+    "note": "UDP mode text"
+  },
+  "Block QUIC": {
+    "en": "Block QUIC",
+    "note": "UDP mode text"
+  },
+  "QUIC, Discord voice, and games get fake packets first; real UDP still arrives.": {
+    "en": "QUIC, Discord voice, and games get fake packets first; real UDP still arrives.",
+    "note": "UDP mode text"
+  },
+  "UDP works normally. Useful when fakes break a game or a voice call.": {
+    "en": "UDP works normally. Useful when fakes break a game or a voice call.",
+    "note": "UDP mode text"
+  },
+  "Apps fall back from QUIC to TCP, where tpws can split the handshake.": {
+    "en": "Apps fall back from QUIC to TCP, where tpws can split the handshake.",
+    "note": "UDP mode text"
+  },
+  "No UDP at all. Most apps fall back, but voice and games stop.": {
+    "en": "No UDP at all. Most apps fall back, but voice and games stop.",
+    "note": "UDP mode text"
+  },
+  "Already a tpws command line; kept as written.": {
+    "en": "Already a tpws command line; kept as written.",
+    "note": "Import note"
+  },
+  "%@ is mapped to tpws splits.": {
+    "en": "%@ is mapped to tpws splits.",
+    "note": "Import note"
+  },
+  "Fake packets need raw sockets; tpws uses splits and disorder instead.": {
+    "en": "Fake packets need raw sockets; tpws uses splits and disorder instead.",
+    "note": "Import note"
+  },
+  "syndata sends data in the SYN and cannot run through SOCKS5.": {
+    "en": "syndata sends data in the SYN and cannot run through SOCKS5.",
+    "note": "Import note"
+  },
+  "Raw packet fields (seqovl, fooling, TTL, repeats) are not available through SOCKS5.": {
+    "en": "Raw packet fields (seqovl, fooling, TTL, repeats) are not available through SOCKS5.",
+    "note": "Import note"
+  },
+  "The TCP port filter was not understood and was left out.": {
+    "en": "The TCP port filter was not understood and was left out.",
+    "note": "Import note"
+  },
+  "Multiple winws groups are merged into one tpws profile.": {
+    "en": "Multiple winws groups are merged into one tpws profile.",
+    "note": "Import note"
+  },
+  "Nothing could be translated directly; the profile starts with a TLS record split.": {
+    "en": "Nothing could be translated directly; the profile starts with a TLS record split.",
+    "note": "Import note"
+  },
+  "OOB byte and disorder cannot be used together on iOS; disorder was kept.": {
+    "en": "OOB byte and disorder cannot be used together on iOS; disorder was kept.",
+    "note": "Import note"
+  },
+  "The fake host “%@” is replaced by a split around the real host name.": {
+    "en": "The fake host “%@” is replaced by a split around the real host name.",
+    "note": "Import note"
+  },
+  "Fake payloads are replaced by tpws splits/disorder.": {
+    "en": "Fake payloads are replaced by tpws splits/disorder.",
+    "note": "Import note"
+  },
+  "UDP desync is handled by the UDP relay, not by tpws.": {
+    "en": "UDP desync is handled by the UDP relay, not by tpws.",
+    "note": "Import note"
+  },
+  "Copy flags": {
+    "en": "Copy flags",
+    "note": "Accessibility label"
+  },
+  "No flags": {
+    "en": "No flags",
+    "note": "Empty flags block"
+  },
+  "Search strategies": {
+    "en": "Search strategies",
+    "note": "Interface text"
+  },
+  "Import from zapret": {
+    "en": "Import from zapret",
+    "note": "Interface text"
+  },
+  "Use Default": {
+    "en": "Use Default",
+    "note": "Interface text"
+  },
+  "Active strategy": {
+    "en": "Active strategy",
+    "note": "Interface text"
+  },
+  "All": {
+    "en": "All",
+    "note": "Interface text"
+  },
+  "zapret": {
+    "en": "zapret",
+    "note": "Interface text"
+  },
+  "Favorites": {
+    "en": "Favorites",
+    "note": "Interface text"
+  },
+  "No favorites yet": {
+    "en": "No favorites yet",
+    "note": "Interface text"
+  },
+  "No strategies found": {
+    "en": "No strategies found",
+    "note": "Interface text"
+  },
+  "Tap the heart on a strategy to keep it here.": {
+    "en": "Tap the heart on a strategy to keep it here.",
+    "note": "Interface text"
+  },
+  "Try another name, flags, or show all strategies.": {
+    "en": "Try another name, flags, or show all strategies.",
+    "note": "Interface text"
+  },
+  "Show All": {
+    "en": "Show All",
+    "note": "Interface text"
+  },
+  "Remove from Favorites": {
+    "en": "Remove from Favorites",
+    "note": "Interface text"
+  },
+  "Add to Favorites": {
+    "en": "Add to Favorites",
+    "note": "Interface text"
+  },
+  "What changed on iOS": {
+    "en": "What changed on iOS",
+    "note": "Interface text"
+  },
+  "What it does": {
+    "en": "What it does",
+    "note": "Interface text"
+  },
+  "Original file": {
+    "en": "Original file",
+    "note": "Interface text"
+  },
+  "Original command": {
+    "en": "Original command",
+    "note": "Interface text"
+  },
+  "Flags": {
+    "en": "Flags",
+    "note": "Interface text"
+  },
+  "General list": {
+    "en": "General list",
+    "note": "Interface text"
+  },
+  "YouTube and Google list": {
+    "en": "YouTube and Google list",
+    "note": "Interface text"
+  },
+  "YouTube and Google use the second profile; every other site uses the general flags.": {
+    "en": "YouTube and Google use the second profile; every other site uses the general flags.",
+    "note": "Interface text"
+  },
+  "QUIC padding": {
+    "en": "QUIC padding",
+    "note": "Interface text"
+  },
+  "TCP only: UDP passes through without fakes.": {
+    "en": "TCP only: UDP passes through without fakes.",
+    "note": "Interface text"
+  },
+  "Handled by the built-in relay; the real UDP packet still arrives.": {
+    "en": "Handled by the built-in relay; the real UDP packet still arrives.",
+    "note": "Interface text"
+  },
+  "UDP": {
+    "en": "UDP",
+    "note": "Interface text"
+  },
+  "Use this strategy": {
+    "en": "Use this strategy",
+    "note": "Interface text"
+  },
+  "Try in Find a Strategy": {
+    "en": "Try in Find a Strategy",
+    "note": "Interface text"
+  },
+  "Strategy not found": {
+    "en": "Strategy not found",
+    "note": "Interface text"
+  },
+  "It may have been deleted.": {
+    "en": "It may have been deleted.",
+    "note": "Interface text"
+  },
+  "Delete this strategy?": {
+    "en": "Delete this strategy?",
+    "note": "Interface text"
+  },
+  "It is removed from this iPhone. You can undo it on the Strategies page.": {
+    "en": "It is removed from this iPhone. You can undo it on the Strategies page.",
+    "note": "Interface text"
+  },
+  "tpws flags": {
+    "en": "tpws flags",
+    "note": "Interface text"
+  },
+  "Cuts the first packet so the filter cannot read the whole site name in one piece.": {
+    "en": "Cuts the first packet so the filter cannot read the whole site name in one piece.",
+    "note": "Interface text"
+  },
+  "Sends the pieces out of order; the server puts them together again.": {
+    "en": "Sends the pieces out of order; the server puts them together again.",
+    "note": "Interface text"
+  },
+  "Adds an urgent byte that the server drops and the filter keeps.": {
+    "en": "Adds an urgent byte that the server drops and the filter keeps.",
+    "note": "Interface text"
+  },
+  "Cuts the TLS hello into two records, so the site name crosses a record boundary.": {
+    "en": "Cuts the TLS hello into two records, so the site name crosses a record boundary.",
+    "note": "Interface text"
+  },
+  "Changes how the HTTP Host header is written.": {
+    "en": "Changes how the HTTP Host header is written.",
+    "note": "Interface text"
+  },
+  "Adds filler before the Host header, so the filter gives up before the name.": {
+    "en": "Adds filler before the Host header, so the filter gives up before the name.",
+    "note": "Interface text"
+  },
+  "Sends a fake QUIC packet before real UDP/443 traffic.": {
+    "en": "Sends a fake QUIC packet before real UDP/443 traffic.",
+    "note": "Interface text"
+  },
+  "Sends a fake packet before Discord voice data.": {
+    "en": "Sends a fake packet before Discord voice data.",
+    "note": "Interface text"
+  },
+  "Adds fake packets to game UDP.": {
+    "en": "Adds fake packets to game UDP.",
+    "note": "Interface text"
+  },
+  "zapret command": {
+    "en": "zapret command",
+    "note": "Interface text"
+  },
+  "Paste a line from a general .bat file, a winws command, or tpws flags. Zapret keeps what iOS can run and lists what it cannot.": {
+    "en": "Paste a line from a general .bat file, a winws command, or tpws flags. Zapret keeps what iOS can run and lists what it cannot.",
+    "note": "Interface text"
+  },
+  "Translate": {
+    "en": "Translate",
+    "note": "Interface text"
+  },
+  "Paste": {
+    "en": "Paste",
+    "note": "Interface text"
+  },
+  "Insert Example": {
+    "en": "Insert Example",
+    "note": "Interface text"
+  },
+  "Problems": {
+    "en": "Problems",
+    "note": "Interface text"
+  },
+  "Translated flags": {
+    "en": "Translated flags",
+    "note": "Interface text"
+  },
+  "Result": {
+    "en": "Result",
+    "note": "Interface text"
+  },
+  "Imported Strategy": {
+    "en": "Imported Strategy",
+    "note": "Interface text"
+  },
+  "This strategy is saved on this iPhone and selected. You can edit it later on the Strategies page.": {
+    "en": "This strategy is saved on this iPhone and selected. You can edit it later on the Strategies page.",
+    "note": "Interface text"
+  },
+  "Use now": {
+    "en": "Use now",
+    "note": "Interface text"
+  },
+  "Save as my strategy": {
+    "en": "Save as my strategy",
+    "note": "Interface text"
+  },
+  "Paste a winws command line or tpws flags here.": {
+    "en": "Paste a winws command line or tpws flags here.",
+    "note": "Interface text"
+  },
+  "This line could not be translated. Check that it is a winws or tpws command line.": {
+    "en": "This line could not be translated. Check that it is a winws or tpws command line.",
+    "note": "Interface text"
+  },
+  "QUIC blocked": {
+    "en": "QUIC blocked",
+    "note": "Interface text"
+  },
+  "UDP direct": {
+    "en": "UDP direct",
+    "note": "Interface text"
+  },
+  "UDP off": {
+    "en": "UDP off",
+    "note": "Interface text"
+  },
+  "DNS queries go through the tunnel.": {
+    "en": "DNS queries go through the tunnel.",
+    "note": "Interface text"
+  },
+  "UDP / QUIC": {
+    "en": "UDP / QUIC",
+    "note": "Interface text"
+  },
+  "A local VPN, not a server": {
+    "en": "A local VPN, not a server",
+    "note": "Interface text"
+  },
+  "Zapret starts a VPN on this iPhone and changes only the traffic the filter inspects. Nothing is sent to a server.": {
+    "en": "Zapret starts a VPN on this iPhone and changes only the traffic the filter inspects. Nothing is sent to a server.",
+    "note": "Interface text"
+  },
+  "A strategy for your provider": {
+    "en": "A strategy for your provider",
+    "note": "Interface text"
+  },
+  "Split, disorder, TLS records: choose a ready-made strategy or let Find a Strategy test them against your sites.": {
+    "en": "Split, disorder, TLS records: choose a ready-made strategy or let Find a Strategy test them against your sites.",
+    "note": "Interface text"
+  },
+  "Sites, lists, and UDP": {
+    "en": "Sites, lists, and UDP",
+    "note": "Interface text"
+  },
+  "Add the sites you need, turn on Flowseal's lists, and keep QUIC, Discord voice, and games working through the built-in UDP relay.": {
+    "en": "Add the sites you need, turn on Flowseal's lists, and keep QUIC, Discord voice, and games working through the built-in UDP relay.",
+    "note": "Interface text"
+  },
+  "Skip": {
+    "en": "Skip",
+    "note": "Interface text"
+  },
+  "Skip the introduction": {
+    "en": "Skip the introduction",
+    "note": "Interface text"
+  },
+  "Start": {
+    "en": "Start",
+    "note": "Interface text"
+  },
+  "Continue": {
+    "en": "Continue",
+    "note": "Interface text"
+  },
+  "Traffic": {
+    "en": "Traffic",
+    "note": "Interface text"
+  },
+  "Fake packet TTL": {
+    "en": "Fake packet TTL",
+    "note": "Interface text"
+  },
+  "Fake packets per datagram": {
+    "en": "Fake packets per datagram",
+    "note": "Interface text"
+  },
+  "Discord voice fake": {
+    "en": "Discord voice fake",
+    "note": "Interface text"
+  },
+  "Game filter (UDP)": {
+    "en": "Game filter (UDP)",
+    "note": "Interface text"
+  },
+  "UDP is handled by the built-in relay; Discord voice and QUIC work without dropping UDP. TTL and repeats apply to fake packets only.": {
+    "en": "UDP is handled by the built-in relay; Discord voice and QUIC work without dropping UDP. TTL and repeats apply to fake packets only.",
+    "note": "Interface text"
+  },
+  "MIT License": {
+    "en": "MIT License",
+    "note": "Interface text"
+  },
+  "Strategies and lists: Flowseal/zapret-discord-youtube (MIT). Engine: bol-van/zapret tpws (MIT). tun2socks: heiher/hev-socks5-tunnel (MIT). Based on gorlev/Zapret-iOS (MIT).": {
+    "en": "Strategies and lists: Flowseal/zapret-discord-youtube (MIT). Engine: bol-van/zapret tpws (MIT). tun2socks: heiher/hev-socks5-tunnel (MIT). Based on gorlev/Zapret-iOS (MIT).",
+    "note": "Interface text"
+  },
+  "Lists from zapret": {
+    "en": "Lists from zapret",
+    "note": "Interface text"
+  },
+  "General domains": {
+    "en": "General domains",
+    "note": "Interface text"
+  },
+  "Sites from Flowseal's general list.": {
+    "en": "Sites from Flowseal's general list.",
+    "note": "Interface text"
+  },
+  "YouTube and Google": {
+    "en": "YouTube and Google",
+    "note": "Interface text"
+  },
+  "The separate list for Google services and YouTube.": {
+    "en": "The separate list for Google services and YouTube.",
+    "note": "Interface text"
+  },
+  "Exclusions": {
+    "en": "Exclusions",
+    "note": "Interface text"
+  },
+  "Sites the lists must never touch.": {
+    "en": "Sites the lists must never touch.",
+    "note": "Interface text"
+  },
+  "IP set": {
+    "en": "IP set",
+    "note": "Interface text"
+  },
+  "IP ranges for the game filter. The 577 KB file stays off by default; iOS gives the VPN little memory.": {
+    "en": "IP ranges for the game filter. The 577 KB file stays off by default; iOS gives the VPN little memory.",
+    "note": "Interface text"
+  },
+  "Refreshing…": {
+    "en": "Refreshing…",
+    "note": "Interface text"
+  },
+  "Refresh from Flowseal": {
+    "en": "Refresh from Flowseal",
+    "note": "Interface text"
+  },
+  "The lists are bundled with Zapret, so they work offline. Refresh downloads the newest copies from Flowseal's repository.": {
+    "en": "The lists are bundled with Zapret, so they work offline. Refresh downloads the newest copies from Flowseal's repository.",
+    "note": "Interface text"
+  },
+  "Updated %lld lists.": {
+    "en": "Updated %lld lists.",
+    "note": "Interface text"
+  },
+  "Could not refresh. The bundled lists still work offline.": {
+    "en": "Could not refresh. The bundled lists still work offline.",
+    "note": "Interface text"
+  },
+  "%lld": {
+    "en": "%lld",
+    "note": "A count on its own"
+  },
+  "1.1.1.1 (plain)": {
+    "en": "1.1.1.1 (plain)",
+    "note": "DNS choice"
+  },
+  "Provider DNS": {
+    "en": "Provider DNS",
+    "note": "DNS choice"
+  },
+  "As configured by the network": {
+    "en": "As configured by the network",
+    "note": "DNS choice"
+  },
+  "Fake TLS": {
+    "en": "Fake TLS",
+    "note": "Preset family"
+  },
+  "Simple Fake": {
+    "en": "Simple Fake",
+    "note": "Preset family"
+  },
+  "ALT": {
+    "en": "ALT",
+    "note": "Preset family"
+  },
+  "Tries %lld recommended strategies. About a minute.": {
+    "en": "Tries %lld recommended strategies. About a minute.",
+    "note": "Find a Strategy quick scan"
+  },
+  "Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN.": {
+    "en": "Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN.",
+    "note": "UI string"
+  },
+  "Only the %lld sites in My list go through tpws. Everything else opens directly.": {
+    "en": "Only the %lld sites in My list go through tpws. Everything else opens directly.",
+    "note": "UI string"
+  },
+  "Apps' TCP traffic goes through tpws with %@. There is no proxy server.": {
+    "en": "Apps' TCP traffic goes through tpws with %@. There is no proxy server.",
+    "note": "UI string"
+  },
+  "Site address": {
+    "en": "Site address",
+    "note": "UI string"
+  },
+  "The bypass is off: the site opens directly.": {
+    "en": "The bypass is off: the site opens directly.",
+    "note": "UI string"
+  },
+  "My list only: a site outside it opens directly.": {
+    "en": "My list only: a site outside it opens directly.",
+    "note": "UI string"
+  },
+  "The site opens through the bypass.": {
+    "en": "The site opens through the bypass.",
+    "note": "UI string"
+  },
+  "Server answered in %lld ms (HTTP %lld).": {
+    "en": "Server answered in %lld ms (HTTP %lld).",
+    "note": "UI string"
+  },
+  "DNS": {
+    "en": "DNS",
+    "note": "UI string"
+  },
+  "TTL and repeats apply to fake packets only.": {
+    "en": "TTL and repeats apply to fake packets only.",
+    "note": "UI string"
+  },
+  "DoH encrypts DNS queries; plain 1.1.1.1 and the provider DNS do not.": {
+    "en": "DoH encrypts DNS queries; plain 1.1.1.1 and the provider DNS do not.",
+    "note": "UI string"
+  },
+  "1.1.1.1 (unencrypted)": {
+    "en": "1.1.1.1 (unencrypted)",
+    "note": "UI string"
+  },
+  "Provider DNS (unencrypted)": {
+    "en": "Provider DNS (unencrypted)",
+    "note": "UI string"
+  },
+  "This profile has no UDP fakes; UDP still passes through.": {
+    "en": "This profile has no UDP fakes; UDP still passes through.",
+    "note": "UI string"
+  },
+  "Fakes are used only in Fake + pass through mode.": {
+    "en": "Fakes are used only in Fake + pass through mode.",
+    "note": "UI string"
+  },
+  "UDP fake": {
+    "en": "UDP fake",
+    "note": "UI string"
+  },
+  "No sites match the search.": {
+    "en": "No sites match the search.",
+    "note": "UI string"
+  },
+  "Search sites": {
+    "en": "Search sites",
+    "note": "UI string"
+  },
+  "Apply": {
+    "en": "Apply",
+    "note": "UI string"
+  },
+  "Follow New Lines": {
+    "en": "Follow New Lines",
+    "note": "UI string"
+  },
+  "Search the log": {
+    "en": "Search the log",
+    "note": "UI string"
+  },
+  "The tunnel writes a line when it starts, stops, or fails.": {
+    "en": "The tunnel writes a line when it starts, stops, or fails.",
+    "note": "UI string"
+  },
+  "Only one VPN can run at a time. Turning on another one turns Zapret off.": {
+    "en": "Only one VPN can run at a time. Turning on another one turns Zapret off.",
+    "note": "UI string"
+  },
+  "Copied": {
+    "en": "Copied",
+    "note": "UI string"
+  },
+  "Mobile (iOS)": {
+    "en": "Mobile (iOS)",
+    "note": "UI string"
+  },
+  "Petrol": {
+    "en": "Petrol",
+    "note": "UI string"
+  },
+  "Blue": {
+    "en": "Blue",
+    "note": "UI string"
+  },
+  "Indigo": {
+    "en": "Indigo",
+    "note": "UI string"
+  },
+  "Violet": {
+    "en": "Violet",
+    "note": "UI string"
+  },
+  "Pink": {
+    "en": "Pink",
+    "note": "UI string"
+  },
+  "Red": {
+    "en": "Red",
+    "note": "UI string"
+  },
+  "Orange": {
+    "en": "Orange",
+    "note": "UI string"
+  },
+  "Yellow": {
+    "en": "Yellow",
+    "note": "UI string"
+  },
+  "Mint": {
+    "en": "Mint",
+    "note": "UI string"
+  },
+  "Teal": {
+    "en": "Teal",
+    "note": "UI string"
+  },
+  "Graphite": {
+    "en": "Graphite",
+    "note": "UI string"
+  },
+  "Full third-party notices": {
+    "en": "Full third-party notices",
+    "note": "UI string"
+  },
+  "Third-party notices": {
+    "en": "Third-party notices",
+    "note": "UI string"
+  },
+  "The notices file is missing from this build.": {
+    "en": "The notices file is missing from this build.",
+    "note": "UI string"
+  },
+  "The packet tunnel did not start. See the log.": {
+    "en": "The packet tunnel did not start. See the log.",
+    "note": "UI string"
+  },
+  "No UDP at all. Name lookup switches to DoH; voice and games stop.": {
+    "en": "No UDP at all. Name lookup switches to DoH; voice and games stop.",
+    "note": "UI string"
+  },
+  "IP ranges for the ipset profile. The 577 KB file stays off by default; iOS gives the VPN little memory.": {
+    "en": "IP ranges for the ipset profile. The 577 KB file stays off by default; iOS gives the VPN little memory.",
+    "note": "UI string"
+  },
+  "tpws": {
+    "en": "tpws",
+    "note": "technical label"
+  },
+  "Tap the button. Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN.": {
+    "en": "Tap the button. Apps' TCP traffic then goes through tpws on this iPhone, as a local VPN.",
+    "note": "UI string"
+  },
+  "Details": {
+    "en": "Details",
+    "note": "UI string"
   }
 }

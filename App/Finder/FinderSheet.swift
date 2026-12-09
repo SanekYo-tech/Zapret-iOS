@@ -12,6 +12,7 @@ struct FinderSheet: View {
     /// Scan rows whose flags were handed to the app with Use.
     @State private var adopted: Set<String> = []
     @FocusState private var editing: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Sites to fill in, from the Overview site check.
     var initialSites: String?
@@ -28,8 +29,8 @@ struct FinderSheet: View {
                 .padding(.horizontal, Space.margin)
                 .padding(.vertical, Space.lg)
                 .frame(maxWidth: .infinity)
-                .animation(.default, value: finder.ranked.map(\.id))
-                .animation(.default, value: finder.phase)
+                .animation(reduceMotion ? nil : .default, value: finder.ranked.map(\.id))
+                .animation(reduceMotion ? nil : .default, value: finder.phase)
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color(uiColor: .systemGroupedBackground))
@@ -134,7 +135,7 @@ struct FinderSheet: View {
     private var depthHelp: String {
         switch depth {
         case .quick:
-            String(localized: "Tries the \(Preset.all.count) built-in strategies. About a minute.")
+            String(localized: "Tries \(Preset.quickScan.count) recommended strategies. About a minute.")
         case .thorough:
             String(localized: "Tries every split and TLS-record combination zapret's blockcheck tests, with TLS 1.3 and TLS 1.2 separately. Takes a few minutes.")
         }
@@ -269,7 +270,8 @@ struct FinderSheet: View {
                 adopted.insert(trial.id)
             }
             .buttonStyle(.bordered)
-            .controlSize(.small)
+            .controlSize(.regular)
+            .frame(minHeight: 44)
             .tint(Palette.accentText)
             .disabled(finder.isRunning)
         }
@@ -320,8 +322,8 @@ private struct TrialRow<Action: View>: View {
             Spacer(minLength: Space.sm)
             trailing
         }
-        .frame(minHeight: 36)
-        .accessibilityElement(children: .combine)
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .contain)
     }
 
     @ViewBuilder private var trailing: some View {

@@ -58,6 +58,8 @@ static void onhup(int sig)
 	printf("HUP received ! Lists will be reloaded.\n");
 	bReload=true;
 }
+static void exit_clean(int code);
+
 void ReloadCheck()
 {
 	if (bReload)
@@ -66,13 +68,13 @@ void ReloadCheck()
 		if (!LoadAllHostLists())
 		{
 			DLOG_ERR("hostlists load failed. this is fatal.\n");
-			exit(1);
+			exit_clean(1);
 		}
 		ResetAllIpsetModTime();
 		if (!LoadAllIpsets())
 		{
 			DLOG_ERR("ipset load failed. this is fatal.\n");
-			exit(1);
+			exit_clean(1);
 		}
 		bReload=false;
 	}
@@ -292,12 +294,33 @@ static void exithelp(void)
 }
 static void exithelp_clean(void)
 {
+#ifdef ZAPRET_IOS
+	/* Do not kill the Network Extension on a bad option. */
+	exit_clean(1);
+#else
 	cleanup_params(&params);
 	exithelp();
+#endif
 }
+#ifdef ZAPRET_IOS
+/* The extension links tpws into its own process. A fatal tpws condition must
+ * return from tpws_main, not kill the VPN extension (and every app's traffic). */
+#include <setjmp.h>
+static jmp_buf tpws_exit_jmp;
+static int tpws_exit_jmp_active;
+static int tpws_exit_jmp_code;
+#endif
+
 static void exit_clean(int code)
 {
 	cleanup_params(&params);
+#ifdef ZAPRET_IOS
+	if (tpws_exit_jmp_active)
+	{
+		tpws_exit_jmp_code = code;
+		longjmp(tpws_exit_jmp, 1);
+	}
+#endif
 	exit(code);
 }
 static void nextbind_clean(void)
@@ -1893,6 +1916,15 @@ int main(int argc, char *argv[])
 	struct salisten_s list[MAX_BINDS];
 	char ip_port[48];
 	FILE *Fpid = NULL;
+
+#ifdef ZAPRET_IOS
+	if (setjmp(tpws_exit_jmp))
+	{
+		tpws_exit_jmp_active = 0;
+		return tpws_exit_jmp_code;
+	}
+	tpws_exit_jmp_active = 1;
+#endif
 
 	set_console_io_buffering();
 	set_env_exedir(argv[0]);

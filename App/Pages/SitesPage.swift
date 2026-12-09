@@ -12,27 +12,38 @@ struct SitesPage: View {
     @State private var selection = Set<String>()
     @State private var addingSubscription = false
     @State private var importing = false
+    @State private var refreshingFlowseal = false
+    @State private var flowsealNote: String?
+    @State private var query = ""
     @FocusState private var fieldFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     enum Which: Hashable { case unblock, never }
 
     private var excluded: Bool { list == .never }
     private var entries: [SiteEntry] { excluded ? model.excludeSites : model.includeSites }
-    /// My list splits into sites and, under them, IP addresses.
-    private var siteEntries: [SiteEntry] { entries.filter { !$0.isAddress } }
-    private var addressEntries: [SiteEntry] { entries.filter(\.isAddress) }
+    /// My list splits into sites and, under them, IP addresses. The search
+    /// filters both without changing what is saved.
+    private var siteEntries: [SiteEntry] {
+        let base = entries.filter { !$0.isAddress }
+        guard !query.isEmpty else { return base }
+        return base.filter { $0.domain.localizedCaseInsensitiveContains(query) }
+    }
+    private var addressEntries: [SiteEntry] {
+        let base = entries.filter(\.isAddress)
+        guard !query.isEmpty else { return base }
+        return base.filter { $0.domain.localizedCaseInsensitiveContains(query) }
+    }
     private var subscriptions: [ListSubscription] { model.lists.subscriptions(excluded: excluded) }
 
     var body: some View {
         List(selection: $selection) {
             addSection
-            if !subscriptions.isEmpty { subscriptionsSection }
-            if !excluded { autoSection }
             Section {
                 if siteEntries.isEmpty && addressEntries.isEmpty && subscriptions.isEmpty {
                     emptyState
                 } else if siteEntries.isEmpty {
-                    Text("No sites. Type one above.")
+                    Text(query.isEmpty ? "No sites. Type one above." : "No sites match the search.")
                         .foregroundStyle(.secondary)
                 } else {
                     rows(siteEntries)
@@ -47,12 +58,17 @@ struct SitesPage: View {
                     Text("IP Addresses")
                 }
             }
+            if !subscriptions.isEmpty { subscriptionsSection }
+            if !excluded { flowsealSection }
+            if !excluded { autoSection }
         }
         .environment(\.editMode, $editMode)
+        .searchable(text: $query, prompt: Text("Search sites"))
         .navigationTitle("Sites")
+        .settingsButton()
         .toolbar { toolbar }
         .safeAreaInset(edge: .bottom) { undoBar }
-        .animation(.default, value: model.lists.undo?.id)
+        .animation(reduceMotion ? nil : .default, value: model.lists.undo?.id)
         .sheet(isPresented: $addingSubscription) {
             AddSubscriptionSheet(excluded: excluded)
         }
@@ -62,7 +78,7 @@ struct SitesPage: View {
             let added = model.importSites(from: urls, excluded: excluded)
             note = String(localized: "Added \(added) sites.")
         }
-        .onChange(of: list) { selection = []; editMode = .inactive; note = nil }
+        .onChange(of: list) { selection = []; editMode = .inactive; note = nil; query = "" }
         // tpws appends to the automatic list while the bypass runs: look at the
         // file every two seconds while the page is open.
         .task {
@@ -136,6 +152,76 @@ struct SitesPage: View {
                       systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
             }
+        }
+    }
+
+    /// Flowseal's bundled lists. Shown only for Sites to Unblock: the page is
+    /// long enough already, and these lists feed the bypass, not Never Touch.
+    private var flowsealSection: some View {
+        Section {
+            Toggle(isOn: flowsealBinding(\.flowsealGeneral)) {
+                flowsealLabel("General domains", caption: "Sites from Flowseal's general list.")
+            }
+            Toggle(isOn: flowsealBinding(\.flowsealGoogle)) {
+                flowsealLabel("YouTube and Google", caption: "The separate list for Google services and YouTube.")
+            }
+            Toggle(isOn: flowsealBinding(\.flowsealExclude)) {
+                flowsealLabel("Exclusions", caption: "Sites the lists must never touch.")
+            }
+            Toggle(isOn: flowsealBinding(\.flowsealIPSet)) {
+                flowsealLabel("IP set", caption: "IP ranges for the ipset profile. The 577 KB file stays off by default; iOS gives the VPN little memory.")
+            }
+            Button {
+                Task { await refreshFlowseal() }
+            } label: {
+                HStack(spacing: Space.sm) {
+                    if refreshingFlowseal {
+                        ProgressView().controlSize(.small)
+                    }
+                    Text(refreshingFlowseal ? String(localized: "Refreshing…")
+                                            : String(localized: "Refresh from Flowseal"))
+                    Spacer()
+                }
+            }
+            .disabled(refreshingFlowseal)
+            if let flowsealNote {
+                Text(flowsealNote)
+                    .font(.footnote)
+                    .foregroundStyle(Palette.accentText)
+            }
+        } header: {
+            Text("Lists from zapret")
+        } footer: {
+            Text("The lists are bundled with Zapret, so they work offline. Refresh downloads the newest copies from Flowseal's repository.")
+        }
+    }
+
+    private func flowsealBinding(_ keyPath: ReferenceWritableKeyPath<SiteLists, Bool>) -> Binding<Bool> {
+        Binding(get: { model.lists[keyPath: keyPath] },
+                set: { model.lists[keyPath: keyPath] = $0 })
+    }
+
+    private func flowsealLabel(_ title: LocalizedStringKey,
+                               caption: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+            Text(caption)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func refreshFlowseal() async {
+        refreshingFlowseal = true
+        flowsealNote = nil
+        let updated = await FlowsealLists.updateAll()
+        refreshingFlowseal = false
+        if updated > 0 {
+            flowsealNote = String(localized: "Updated \(updated) lists.")
+            model.lists.onChange()
+        } else {
+            flowsealNote = String(localized: "Could not refresh. The bundled lists still work offline.")
         }
     }
 
@@ -287,7 +373,8 @@ struct SitesPage: View {
             }
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.md)
-            .glassEffect(.regular, in: .capsule)
+            .glassChip()
+            .frame(maxWidth: 560)
             .padding(.horizontal, Space.lg)
             .padding(.bottom, Space.sm)
             .transition(.move(edge: .bottom).combined(with: .opacity))

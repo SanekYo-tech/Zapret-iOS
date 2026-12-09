@@ -19,6 +19,9 @@ struct _HevConfigServer
     unsigned int mark;
     short udp_in_udp;
     unsigned short port;
+    /* Zapret patch: a separate SOCKS5 port for UDP ASSOCIATE, so UDP can go
+     * to ZapretUDPRelay while TCP goes to tpws. 0 keeps the old behaviour. */
+    unsigned short udp_port;
     unsigned char pipeline;
     unsigned char fastopen;
     char udp_addr[256];

@@ -112,7 +112,7 @@ struct BypassToggleControl: ControlWidget {
     }
 
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.gorlev.zapretios.widgets.bypass", provider: Provider()) { isOn in
+        StaticControlConfiguration(kind: "\(AppGroup.appBundleID).widgets.bypass", provider: Provider()) { isOn in
             ControlWidgetToggle("Zapret Bypass", isOn: isOn, action: SetBypassIntent()) { isOn in
                 Label(isOn ? "On" : "Off", systemImage: "shield.lefthalf.filled")
             }

@@ -1,0 +1,65 @@
+Zapret for iOS
+==============
+
+This project is a combined iOS client for zapret. It is distributed under the
+MIT License (see LICENSE). It contains code, resources, and ideas from the
+following MIT-licensed projects. Their copyright notices are reproduced below.
+
+1. gorlev/Zapret-iOS
+   https://github.com/gorlev/Zapret-iOS
+   Copyright (c) 2026 gorlev
+   The SwiftUI application structure, Network Extension design, strategy
+   finder, site-list model, widget/intents, and localization workflow are
+   adapted from this project.
+
+2. bol-van/zapret (tpws)
+   https://github.com/bol-van/zapret
+   Copyright (c) bol-van
+   Vendored under Vendor/zapret. tpws is compiled into the tunnel extension.
+
+3. heiher/hev-socks5-tunnel
+   https://github.com/heiher/hev-socks5-tunnel
+   Copyright (c) hev
+   Vendored under Vendor/hev-socks5-tunnel, with a minimal patch adding the
+   socks5.udp-port setting (see docs/HEV-PATCH.md).
+
+4. Flowseal/zapret-discord-youtube
+   https://github.com/Flowseal/zapret-discord-youtube
+   Copyright (c) Flowseal and contributors; strategy data based on bol-van's
+   zapret.
+   Strategy names, lists (list-general, list-google, list-exclude, ipset-all),
+   and fake packet blobs are redistributed under Resources/flowseal. The
+   original general*.bat files are kept in docs/upstream/strategies for
+   transparency.
+   The Flowseal LICENSE also mentions WinDivert because the Windows bundle
+   ships it. WinDivert is not part of this iOS app and no WinDivert binary is
+   redistributed here.
+
+5. absolute2007/zapret-ios
+   https://github.com/absolute2007/zapret-ios
+   Copyright (c) absolute2007
+   No byedpi code is used. The project inspired the separate Wi-Fi/cellular
+   profiles, the UDP fake relay concept, and some status copy.
+
+The app icon is adapted from absolute2007/zapret-ios (MIT).
+
+Full MIT license text
+---------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

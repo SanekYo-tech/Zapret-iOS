@@ -67,6 +67,8 @@ public struct ResolvedStrategy: Equatable, Sendable {
     public var name: String
     public var symbol: String
     public var arguments: [String]
+    /// YouTube/Google list flags. Custom strategies use the same flags.
+    public var googleArguments: [String]
 
     /// The chosen strategy. Falls back to the default preset when the chosen
     /// preset is unknown or the chosen custom strategy was deleted.
@@ -74,23 +76,27 @@ public struct ResolvedStrategy: Equatable, Sendable {
         switch selection {
         case .custom(let id):
             if let strategy = custom.first(where: { $0.id == id }) {
-                self.init(name: strategy.name, symbol: "person.crop.circle", arguments: strategy.arguments)
+                self.init(name: strategy.name, symbol: "person.crop.circle",
+                          arguments: strategy.arguments, googleArguments: strategy.arguments)
                 return
             }
         case .preset(let id):
             if let preset = Preset.with(id: id) {
-                self.init(name: preset.name, symbol: preset.symbol, arguments: preset.arguments)
+                self.init(name: preset.name, symbol: preset.symbol,
+                          arguments: preset.arguments, googleArguments: preset.googleArguments)
                 return
             }
         }
         let preset = Preset.with(id: Preset.defaultID) ?? Preset.all[0]
-        self.init(name: preset.name, symbol: preset.symbol, arguments: preset.arguments)
+        self.init(name: preset.name, symbol: preset.symbol,
+                  arguments: preset.arguments, googleArguments: preset.googleArguments)
     }
 
-    public init(name: String, symbol: String, arguments: [String]) {
+    public init(name: String, symbol: String, arguments: [String], googleArguments: [String]? = nil) {
         self.name = name
         self.symbol = symbol
         self.arguments = arguments
+        self.googleArguments = googleArguments ?? arguments
     }
 }
 

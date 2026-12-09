@@ -9,7 +9,7 @@ import Foundation
 /// parse_params) applies to the desync flags a strategy may hold, and refuses
 /// the flags the app sets itself. A strategy that passes here is one tpws
 /// starts with.
-public enum StrategyCheck {
+public nonisolated enum StrategyCheck {
     /// One thing wrong with the flags, in words for the editor.
     public struct Issue: Equatable, Sendable, Identifiable {
         public let message: String

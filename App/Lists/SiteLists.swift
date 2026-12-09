@@ -5,7 +5,7 @@ import UIKit
 /// A site list someone else keeps, downloaded from an address and used
 /// together with My list or Never Touch. Its cleaned entries live in
 /// `fileURL`; the row keeps what the list shows.
-struct ListSubscription: Codable, Identifiable, Hashable {
+nonisolated struct ListSubscription: Codable, Identifiable, Hashable {
     var uuid = UUID()
     var url: String
     /// Empty: the name comes from the address.
@@ -46,6 +46,12 @@ struct UndoItem: Identifiable {
 @Observable
 final class SiteLists {
     var subscriptions: [ListSubscription] { didSet { save() } }
+    /// The bundled Flowseal lists. They are copied into the App Group on first
+    /// launch and can be refreshed from Flowseal's repository.
+    var flowsealGeneral: Bool { didSet { save(); onChange() } }
+    var flowsealGoogle: Bool { didSet { save(); onChange() } }
+    var flowsealExclude: Bool { didSet { save(); onChange() } }
+    var flowsealIPSet: Bool { didSet { save(); onChange() } }
     /// tpws `--hostlist-auto`: adds sites whose connections keep failing.
     var autoHostlist: Bool { didSet { save() } }
     /// The sites tpws added to the automatic list, in the order it added them.
@@ -72,6 +78,11 @@ final class SiteLists {
             subscriptions = []
         }
         autoHostlist = d.bool(forKey: "autoHostlist")
+        flowsealGeneral = d.object(forKey: "flowsealGeneral") as? Bool ?? true
+        flowsealGoogle = d.object(forKey: "flowsealGoogle") as? Bool ?? true
+        flowsealExclude = d.object(forKey: "flowsealExclude") as? Bool ?? true
+        flowsealIPSet = d.object(forKey: "flowsealIPSet") as? Bool ?? false
+        FlowsealLists.installIfNeeded()
         reloadAutoSites()
         removeOrphanFiles()
         // Daily refresh: each time the app opens or comes back to the front.
@@ -86,6 +97,10 @@ final class SiteLists {
         let d = AppGroup.defaults
         d.set(try? JSONEncoder().encode(subscriptions), forKey: "subscriptions")
         d.set(autoHostlist, forKey: "autoHostlist")
+        d.set(flowsealGeneral, forKey: "flowsealGeneral")
+        d.set(flowsealGoogle, forKey: "flowsealGoogle")
+        d.set(flowsealExclude, forKey: "flowsealExclude")
+        d.set(flowsealIPSet, forKey: "flowsealIPSet")
     }
 
     func subscriptions(excluded: Bool) -> [ListSubscription] {
@@ -189,7 +204,7 @@ final class SiteLists {
         let dir = AppGroup.listsFolder
         let known = Set(subscriptions.map { "\($0.uuid.uuidString).txt" })
         let files = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
-        for file in files where !known.contains(file) {
+        for file in files where !known.contains(file) && !file.hasPrefix("flowseal-") {
             try? FileManager.default.removeItem(at: dir.appending(path: file))
         }
     }

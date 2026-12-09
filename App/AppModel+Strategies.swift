@@ -38,6 +38,13 @@ extension AppModel {
     /// when the chosen custom one was deleted.
     var activeStrategy: ResolvedStrategy { ResolvedStrategy(selection, custom: customStrategies) }
 
+    /// The built-in profile in use, when the selection is a preset. Custom
+    /// strategies use the global UDP switches.
+    var activePreset: Preset? {
+        if case .preset(let id) = selection { return Preset.with(id: id) }
+        return nil
+    }
+
     /// Uses a strategy; a running tunnel restarts with it.
     func choose(_ selection: StrategySelection) {
         guard presetID != selection.storedID else { return }

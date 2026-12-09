@@ -5,10 +5,19 @@ import Foundation
 /// project.yml, so these are read at run time.
 nonisolated enum SigningInfo {
     /// The first App Group in the embedded provisioning profile's entitlements.
+    /// In the app the profile is in the .app; a sideloading tool may put it
+    /// only there while the widget or tunnel runs from its .appex, so both
+    /// places are checked.
     static let appGroup: String? = {
-        guard let entitlements = profileEntitlements(at: Bundle.main.bundleURL),
-              let groups = entitlements["com.apple.security.application-groups"] as? [String] else { return nil }
-        return groups.first { !$0.contains("*") }
+        var candidates: [URL] = []
+        if let app = containingAppURL { candidates.append(app) }
+        candidates.append(Bundle.main.bundleURL)
+        for url in candidates {
+            guard let entitlements = profileEntitlements(at: url),
+                  let groups = entitlements["com.apple.security.application-groups"] as? [String] else { continue }
+            if let group = groups.first(where: { !$0.contains("*") }) { return group }
+        }
+        return nil
     }()
 
     /// The bundle ID of ZapretTunnel.appex inside the app, from the app, the

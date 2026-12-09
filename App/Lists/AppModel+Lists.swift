@@ -34,6 +34,22 @@ extension AppModel {
         if !include.addresses.isEmpty { out.ipsets.append("ipset.txt") }
         if !exclude.addresses.isEmpty { out.ipsetExcludes.append("ipset-exclude.txt") }
         let fm = FileManager.default
+
+        // Flowseal's bundled lists. Each one is a separate file for tpws, so
+        // the extension never joins big lists in memory.
+        FlowsealLists.installIfNeeded()
+        func builtin(_ entry: FlowsealLists.Entry, enabled: Bool, into list: inout [String]) {
+            let url = FlowsealLists.destination(entry)
+            if enabled, fm.fileExists(atPath: url.path),
+               ((try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) > 0 {
+                list.append(entry.fileName)
+            }
+        }
+        builtin(FlowsealLists.general, enabled: lists.flowsealGeneral, into: &out.hostlists)
+        builtin(FlowsealLists.google, enabled: lists.flowsealGoogle, into: &out.googleHostlists)
+        builtin(FlowsealLists.exclude, enabled: lists.flowsealExclude, into: &out.hostlistExcludes)
+        builtin(FlowsealLists.ipset, enabled: lists.flowsealIPSet, into: &out.ipsets)
+
         for s in lists.subscriptions where s.isEnabled && s.count > 0 && fm.fileExists(atPath: s.fileURL.path) {
             switch (s.kind, s.isExcluded) {
             case (.domains, false): out.hostlists.append(s.fileName)

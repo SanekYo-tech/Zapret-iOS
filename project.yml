@@ -1,59 +1,100 @@
-name: ZapretiOS
+name: Zapret
 options:
-  bundleIdPrefix: com.gorlev
+  bundleIdPrefix: com.example
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "18.0"
   createIntermediateGroups: true
   developmentLanguage: en
-  knownRegions: [en, tr, de, es, it, fr, pt-BR, ru, Base]
 settings:
   base:
-    # Your own bundle ID base, when you build with your Apple Developer account:
-    #   ZAPRET_BUNDLE_ID=com.example.zapret tools/build-ipa.sh
-    ZAPRET_BUNDLE_ID: com.gorlev.zapretios
+    # Set this to a bundle ID your team can register:
+    #   ZAPRET_BUNDLE_ID=com.yourname.zapret tools/build-ipa.sh
+    ZAPRET_BUNDLE_ID: com.example.zapret
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-    SWIFT_EMIT_LOC_STRINGS: YES
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+    CLANG_ENABLE_MODULES: YES
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
 
 targets:
-  ZapretiOS:
+  Zapret:
     type: application
     platform: iOS
     sources:
-      - App
-      - Shared
-      - Intents
-      - path: Icon/AppIcon.icon
+      - path: App
+        excludes: ["Info.plist", "*.entitlements", "*.h"]
+      - path: Shared
+      - path: Intents
+      - path: Resources/flowseal
+        type: folder
         buildPhase: resources
-      - path: Icon/Accent.xcassets
+      - path: Resources/notices
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(ZAPRET_BUNDLE_ID)
-        PRODUCT_NAME: ZapretiOS
+        PRODUCT_NAME: Zapret
+        PRODUCT_MODULE_NAME: Zapret
         INFOPLIST_KEY_CFBundleDisplayName: Zapret
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Zapret can share its local SOCKS5 proxy with devices on your Wi-Fi when you turn sharing on."
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        CODE_SIGN_ENTITLEMENTS: App/ZapretiOS.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/Zapret.entitlements
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
-        SWIFT_APPROACHABLE_CONCURRENCY: YES
     dependencies:
       - target: ZapretTunnel
         embed: true
       - target: ZapretWidgets
         embed: true
+
+  ZapretTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Tunnel
+        excludes: ["Info.plist", "*.entitlements", "*.h"]
+      - path: Shared
+      - path: Resources/flowseal
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ZAPRET_BUNDLE_ID).tunnel
+        SKIP_INSTALL: YES
+        PRODUCT_NAME: ZapretTunnel
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Zapret Tunnel
+        CODE_SIGN_ENTITLEMENTS: Tunnel/ZapretTunnel.entitlements
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Zapret can share its local SOCKS5 proxy with devices on your Wi-Fi when you turn sharing on."
+        SWIFT_OBJC_BRIDGING_HEADER: Tunnel/Tunnel-Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(SRCROOT)/Native/include
+        LIBRARY_SEARCH_PATHS: $(SRCROOT)/Native/build/$(PLATFORM_NAME)
+        OTHER_LDFLAGS: -ltpws -lhev -lz
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Tunnel/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    preBuildScripts:
+      - name: Build tpws and hev-socks5-tunnel
+        script: "\"$SRCROOT/tools/build-native.sh\""
+        basedOnDependencyAnalysis: false
 
   ZapretWidgets:
     type: app-extension
@@ -76,30 +117,36 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
-  ZapretTunnel:
-    type: app-extension
+  ZapretTests:
+    type: bundle.unit-test
     platform: iOS
     sources:
-      - Tunnel
-      - Shared
+      - Tests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(ZAPRET_BUNDLE_ID).tunnel
-        PRODUCT_NAME: ZapretTunnel
+        PRODUCT_BUNDLE_IDENTIFIER: $(ZAPRET_BUNDLE_ID).tests
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Zapret Tunnel
-        CODE_SIGN_ENTITLEMENTS: Tunnel/ZapretTunnel.entitlements
-        SWIFT_OBJC_BRIDGING_HEADER: Tunnel/Tunnel-Bridging-Header.h
-        HEADER_SEARCH_PATHS: $(SRCROOT)/Native/include
-        LIBRARY_SEARCH_PATHS: $(SRCROOT)/Native/build/$(PLATFORM_NAME)
-        OTHER_LDFLAGS: -ltpws -lhev -lz
-    info:
-      path: Tunnel/Info.plist
-      properties:
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
-    preBuildScripts:
-      - name: Build tpws and hev-socks5-tunnel
-        script: "\"$SRCROOT/tools/build-native.sh\""
-        basedOnDependencyAnalysis: false
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Zapret.app/Zapret
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_TARGET_NAME: Zapret
+    dependencies:
+      - target: Zapret
+
+schemes:
+  Zapret:
+    build:
+      targets:
+        Zapret: all
+        ZapretTunnel: all
+        ZapretWidgets: all
+        ZapretTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ZapretTests
+    archive:
+      config: Release
+    profile:
+      config: Release

@@ -32,8 +32,14 @@ hev_socks5_session_run (HevSocks5Session *self)
 
     srv = hev_config_get_socks5_server ();
 
+    /* Zapret patch: UDP ASSOCIATE goes to ZapretUDPRelay on its own port,
+     * while TCP CONNECT keeps going to tpws. */
+    int port = srv->port;
+    if (srv->udp_port && HEV_SOCKS5 (self)->type == HEV_SOCKS5_TYPE_UDP_IN_UDP)
+        port = srv->udp_port;
+
     res = hev_socks5_client_connect (HEV_SOCKS5_CLIENT (self), srv->addr,
-                                     srv->port);
+                                     port);
     if (res < 0) {
         LOG_I ("%p socks5 session connect", self);
         return;

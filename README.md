@@ -1,244 +1,249 @@
-<div align="center">
-
-<img src="docs/images/icon.png" width="128" height="128" alt="Zapret for iOS icon">
-
 # Zapret for iOS
 
-**A native iPhone and iPad app for [zapret](https://github.com/bol-van/zapret)'s DPI bypass.**
-One switch, ready-made strategies, site lists, and a strategy finder, running on your iPhone as a local VPN. The sibling of [ZapretMac](https://github.com/gorlev/ZapretMac).
+Нативное приложение для iPhone и iPad, которое запускает **zapret/tpws** прямо на устройстве: без сервера, без аккаунта и без телеметрии. Обход работает как локальный VPN (Network Extension), поэтому через него идут все приложения, а не только браузер.
 
-[![Latest release](https://img.shields.io/github/v/release/gorlev/Zapret-iOS?color=0B7285&label=release)](https://github.com/gorlev/Zapret-iOS/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/gorlev/Zapret-iOS/total?color=0B7285)](https://github.com/gorlev/Zapret-iOS/releases)
-[![iOS 26+](https://img.shields.io/badge/iOS-26%2B-000000?logo=apple&logoColor=white)](#install)
-[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://swift.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0B7285)](LICENSE)
-[![Languages](https://img.shields.io/badge/languages-8-0B7285)](#languages)
+Это объединение трёх проектов:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
-  <img src="docs/images/overview-light.png" alt="The Overview page: a round power switch, live statistics, the active strategy, and the site and DNS settings" width="320">
-</picture>
+| Что взято | Откуда |
+|---|---|
+| Современный интерфейс, подбор стратегий, подписки, виджеты, App Intents | [gorlev/Zapret-iOS](https://github.com/gorlev/Zapret-iOS) (MIT) |
+| Движок обхода `tpws` | [bol-van/zapret](https://github.com/bol-van/zapret) (MIT) |
+| tun2socks | [heiher/hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) (MIT) |
+| Все стратегии, списки и UDP-фейки | [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) (MIT) |
 
-</div>
+> **Важно:** для VPN-расширения нужен **платный Apple Developer Program**. Бесплатный Apple ID не может подписать Network Extension. Инструкция ниже.
 
 ---
 
-## Contents
+## Что умеет
 
-- [What it does](#what-it-does)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Install](#install)
-- [Getting started](#getting-started)
-- [How it works](#how-it-works)
-- [Privacy and safety](#privacy-and-safety)
-- [Limitations](#limitations)
-- [Development](#development)
-- [Languages](#languages)
-- [Contributing](#contributing)
-- [Acknowledgements and license](#acknowledgements-and-license)
+- **Один выключатель** на главном экране, в Пункте управления, на виджете, через Siri, Shortcuts и Action Button.
+- **Все приложения** в режиме «Все сайты» идут через обход: IPv4 и IPv6, без настройки прокси.
+- **24 оригинальные стратегии Flowseal**: general, ALT…ALT14, EXP, FAKE TLS AUTO + ALT…ALT4, SIMPLE FAKE + ALT/ALT2. Плюс мобильные и iOS-пресеты.
+- **Понятная совместимость**: у каждой стратегии видно исходный `.bat`, оригинальные приёмы и то, что именно заменено на iOS.
+- **Свои стратегии** из формы tpws-опций: split, disorder, OOB, TLS records, host tricks, padding, порты, протоколы.
+- **Импорт из zapret**: вставьте строку `winws`/`winws2` или `--lua-desync=...`; приложение переведёт поддерживаемое в tpws и покажет, что невозможно.
+- **UDP, QUIC и Discord voice**: отдельный лёгкий relay умеет фейковые QUIC/Discord/Game-пакеты, пропуск UDP напрямую, блокировку QUIC и QUIC padding. Это то, чего не было в исходном Zapret-iOS.
+- **Подбор стратегии**: диагностика DNS/IP/DPI, быстрый и тщательный скан, TLS 1.3/1.2, рейтинг по скорости.
+- **Списки**: встроенные `list-general`, `list-google`, `list-exclude`, `ipset-all` из Flowseal; свои домены и IP; «Не трогать»; подписки; автосписок tpws; ежедневное обновление.
+- **DNS over HTTPS**: Cloudflare, Google, Quad9, AdGuard; обычный 1.1.1.1 и DNS провайдера тоже доступны. Если UDP выключен, приложение принудительно переходит на DoH, чтобы не потерять поиск имён.
+- **Журнал** tpws и туннеля, поиск, фильтры, экспорт.
+- **Шаринг SOCKS5 по Wi-Fi** (только TCP) с QR-кодом для компьютера или ТВ.
+- **Русский и английский** полностью; остальные языки исходного приложения сохранены для базовых строк.
+- Светлая/тёмная тема, акцентный цвет, VoiceOver, Reduce Motion, Liquid Glass на iOS 26 (с fallback на iOS 18–25).
 
-> [!TIP]
-> On a Mac? **[ZapretMac](https://github.com/gorlev/ZapretMac)** is the same app for macOS, with a menu bar item, a system proxy, and Transparent mode. Both share the strategies, site lists, Find a Strategy, and translations.
+---
 
-## What it does
+## Как это работает
 
-Some networks block websites with deep packet inspection (DPI): a filter reads the site name in the first packets of a connection and drops or resets it. zapret's `tpws` gets past many of these filters by splitting and reshaping those first packets, so the filter can no longer read the name. The website itself sees a normal connection.
-
-iOS does not let an app run command-line tools or change the system proxy. ZapretiOS runs `tpws` inside a **local VPN** instead: a Network Extension on your iPhone receives every app's traffic, hands it to `tpws`, and `tpws` connects to the real site. No server is involved, and nothing leaves your iPhone except your own connections.
-
-## Features
-
-**Turn it on**
-- **One switch** on the Overview page, in **Control Center**, on a **Home Screen or Lock Screen widget**, or from **Siri, Shortcuts, and the Action button**.
-- **Every app** goes through the bypass, over IPv4 and IPv6, with no proxy settings.
-- **Encrypted DNS** (Cloudflare or Google, DNS over HTTPS) while the bypass is on, so DNS blocks do not apply either.
-- **Keep the bypass on:** iOS turns it back on by itself after a dropped connection or a network change.
-- **Share with your network:** a computer, tablet, or TV on the same Wi-Fi can use the bypass through a SOCKS5 address, with a QR code to scan.
-
-**Choose a strategy**
-- **Ten built-in strategies** taken from zapret, each explained in plain words, from a simple split to TLS records, disorder, out-of-band bytes, and HTTP header tricks.
-- **Your own strategies** built from `tpws` options in a form: split positions, TLS records, disorder, OOB, ports, protocols, and where changes start and stop. Every option is checked against `tpws`'s own rules before you save. Copy and paste flags between devices.
-- **Find a Strategy** opens one or more blocked sites with every strategy and ranks what works, fastest first.
-  - The *Thorough* scan runs the same `tpws` matrix as zapret's `blockcheck.sh`, testing TLS 1.3 and TLS 1.2 separately and repeating each try if you ask.
-  - Before testing, it says what kind of block it found: a DNS block, an IP block, or a filter on the site name.
-
-**Pick the sites**
-- **All sites or My list.** *Never Touch* keeps banks, or sites a strategy breaks, out of the bypass.
-- **Domains and IP ranges** side by side. Paste many at once, import text files, and undo any change.
-- **Subscriptions** to zapret-style host lists and IP lists by URL (gzip too), refreshed daily. Well-known community lists are one tap away.
-- **Add blocked sites automatically:** `tpws` adds a site to its own list after a few failed connections. You can review the list, move entries, or clear it.
-
-**See what happens**
-- **Check a site** opens an address through the bypass and shows whether it loads.
-- **Live log** of `tpws` output and of the tunnel itself, filterable by site or errors, with the exact command to copy.
-- **Statistics:** how long the bypass has been running, connections, and sites seen.
-
-**A real iOS app**
-- SwiftUI on iOS 26: tabs on iPhone, a sidebar on iPad, Liquid Glass, haptics, and swipe actions.
-- Light and dark mode, an accent color you choose, and VoiceOver labels.
-- No account, no server, no telemetry.
-
-## Screenshots
-
-<table>
-  <tr>
-    <td width="33%"><img src="docs/images/strategies-light.png" alt="Strategies page with the built-in strategy cards"></td>
-    <td width="33%"><img src="docs/images/finder-light.png" alt="Find a Strategy: a name-filter diagnosis and a ranked list of working strategies with TLS 1.3 and TLS 1.2 results"></td>
-    <td width="33%"><img src="docs/images/sites-light.png" alt="Sites page with the automatic list switch and a personal list"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub><b>Strategies:</b> built-in and your own</sub></td>
-    <td align="center"><sub><b>Find a Strategy:</b> block diagnosis and ranked results</sub></td>
-    <td align="center"><sub><b>Sites:</b> lists, subscriptions, and IP ranges</sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="docs/images/overview-light.png" alt="Overview page in light mode while the bypass is on"></td>
-    <td width="33%"><img src="docs/images/overview-dark.png" alt="Overview page in dark mode while the bypass is on"></td>
-    <td width="33%"><img src="docs/images/settings-light.png" alt="Settings: accent color, start options, log, and network sharing"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub><b>Overview:</b> light</sub></td>
-    <td align="center"><sub><b>Overview:</b> dark</sub></td>
-    <td align="center"><sub><b>Settings</b></sub></td>
-  </tr>
-</table>
-
-## Install
-
-ZapretiOS is not on the App Store. There are two ways to put it on your iPhone or iPad. Both need **iOS 26** or later and a **paid Apple Developer Program membership**: the bypass runs in a Network Extension (a VPN), and Apple does not let free Apple IDs sign one.
-
-| | Sideload the IPA | Build from source |
-|---|---|---|
-| You need | The IPA, a sideloading tool, and your developer certificate | A Mac with Xcode and your developer account |
-| Effort | Re-sign and install the IPA | One command |
-| Updates | Download the next release | `git pull` and run it again |
-
-### Option 1: Sideload the IPA
-
-Each [release](https://github.com/gorlev/Zapret-iOS/releases/latest) has `Zapret-iOS-<version>.ipa`. It is signed *ad hoc*: it holds no certificate or provisioning profile, only the entitlements it needs, so you re-sign it with your own.
-
-1. Download the IPA from the [latest release](https://github.com/gorlev/Zapret-iOS/releases/latest).
-2. Re-sign and install it with a tool that uses **your paid developer certificate**, such as [Feather](https://github.com/khcrysalis/Feather), [Sideloadly](https://sideloadly.io), or [AltStore](https://altstore.io) signed in with a paid developer account.
-3. Make sure the tool keeps these capabilities for the app *and* both extensions (`ZapretTunnel` and `ZapretWidgets`):
-   - **Network Extensions → Packet Tunnel**
-   - **App Groups** (any group name; the app reads it from its own profile)
-4. Open Zapret and tap the switch. iOS asks to add a VPN configuration: allow it.
-
-> [!IMPORTANT]
-> **A free Apple ID will not work.** AltStore, SideStore, or Sideloadly with a free account install the app, but cannot sign the VPN extension, so the switch fails to start. Shared "wildcard" certificates usually lack the Network Extension and App Group capabilities for the same reason.
-
-If the switch does not start, open the **Log** page and its **Tunnel** tab: a missing capability shows up there or as an error under the switch.
-
-### Option 2: Build from source
-
-
-You need a Mac with **Xcode 26** or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`), with your paid developer account added in Xcode under **Settings → Accounts**.
-
-```bash
-git clone https://github.com/gorlev/Zapret-iOS.git
-cd Zapret-iOS
+```
+Приложение (SwiftUI)
+  │  App Group: стратегия, списки, настройки, логи
+  ▼
+NETunnelProviderManager
+  ▼
+ZapretTunnel (NEPacketTunnelProvider)
+  │
+  ├── utun ──► hev-socks5-tunnel ──► tpws (SOCKS5 127.0.0.1:10808) ──► TCP/интернет
+  │                                   split / disorder / oob / tlsrec /
+  │                                   hostcase / hostpad / tamper-start …
+  │
+  └── UDP ──► hev (UDP ASSOCIATE) ──► ZapretUDPRelay (127.0.0.1:10809)
+                                      ├── QUIC fake (quic_initial*.bin)
+                                      ├── Discord voice fake
+                                      ├── Game filter fake
+                                      ├── QUIC padding (udplen)
+                                      └── direct / block QUIC
 ```
 
-Connect your iPhone with a cable (and turn on **Developer Mode** in **Settings → Privacy & Security** if asked), then:
+- **tpws** занимается TCP: режет ClientHello, меняет порядок сегментов, добавляет OOB-байт, разбивает TLS-запись и правит HTTP-заголовки.
+- **ZapretUDPRelay** — новый C-слой. `hev` отправляет UDP-сессии на отдельный SOCKS5-порт, relay подмешивает фейки и отправляет реальные датаграммы. Поэтому Discord voice и QUIC не «умирают», как в TCP-only версии.
+- **hev-socks5-tunnel** превращает IP-пакеты из utun в TCP/UDP-сессии. Наш патч добавляет ключ `socks5.udp-port`; остальные iOS-адаптации — из базового проекта. Патч описан в [docs/HEV-PATCH.md](docs/HEV-PATCH.md).
+- **DNS** — DNS over HTTPS в настройках туннеля; запросы проходят через туннель. Если QUIC заблокирован, DoH использует TCP-фолбэк.
+- **tpws запускается один раз на процесс расширения.** Смена стратегии, списков или DNS перезапускает туннель (пара секунд).
+
+---
+
+## Установка
+
+### Вариант 1: собрать из исходников (рекомендуется)
+
+Нужны:
+
+- Mac с **Xcode 26** или новее;
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`);
+- платный Apple Developer Program, добавленный в Xcode → Settings → Accounts;
+- iPhone с включённым Developer Mode.
 
 ```bash
+git clone https://github.com/yourname/Zapret-iOS.git Zapret
+cd Zapret
 ZAPRET_BUNDLE_ID=com.yourname.zapret tools/build-ipa.sh --install
 ```
 
 `tools/build-ipa.sh`:
 
-1. builds `tpws` and `hev-socks5-tunnel` from `Vendor/` as static libraries for iOS,
-2. generates the Xcode project from `project.yml`,
-3. signs the app, the VPN extension, and the widget with your Apple Development certificate's team, registering your iPhone and the bundle IDs on your account,
-4. writes `build/ipa/ZapretiOS.ipa`,
-5. and, with `--install`, installs it on the connected iPhone.
+1. собирает `tpws` и `hev-socks5-tunnel` из `Vendor/` в статические библиотеки;
+2. генерирует `Zapret.xcodeproj` из `project.yml`;
+3. подписывает приложение, VPN-расширение и виджет вашим сертификатом;
+4. складывает IPA в `build/ipa/Zapret.ipa`;
+5. с `--install` ставит его на подключённый iPhone.
 
-`ZAPRET_BUNDLE_ID` must be a bundle ID your account can register; the default belongs to the author's account. `TEAM_ID=…` picks the team when you have more than one. The provisioning profile lasts a year: run the command again to renew it.
+`ZAPRET_BUNDLE_ID` должен быть свободен в вашем аккаунте. Если у вас несколько команд, задайте `TEAM_ID=XXXXXXXXXX`. Профиль действует год; для продления запустите команду снова.
 
-## Getting started
+Если автоматическая подпись не находит профиль, проверьте в Apple Developer → Certificates, Identifiers & Profiles:
 
-1. **Turn it on.** Tap the round switch. The first time, iOS asks to **add a VPN configuration**: allow it. A VPN icon appears in the status bar.
-2. **Check a blocked site.** Type its address under *Check a site*. If it still does not open, use **Find a Strategy** (the magic wand on the Strategies page) and tap **Use** next to a strategy that works.
-3. **Make it quick.** Add the **Zapret** control to Control Center, or the widget to your Home Screen.
+1. Для App ID приложения, туннеля (`<bundle>.tunnel`) и виджета (`<bundle>.widgets`) включена capability **Network Extensions → Packet Tunnel**.
+2. Создана группа **App Groups** `group.<bundle>` и она включена у всех трёх App ID.
+3. В Xcode у каждого target в Signing & Capabilities выбрана одна и та же команда.
 
-To touch only some sites, switch *Sites* to **My list** and add them on the Sites page.
+Чаще всего ошибка «doesn't include the application-groups entitlement» означает, что группа создана, но не отмечена у App ID расширения.
 
-## How it works
+Можно собрать вручную:
 
-```
-                ┌─────────────────── ZapretTunnel (Network Extension) ───────────────────┐
-  Any app ──►   │  utun  ──►  hev-socks5-tunnel  ──►  tpws (SOCKS5, 127.0.0.1)  ──►     │ ──►  Internet
-                │             (IP packets → TCP)       (zapret: reshaped first packets)  │
-                └─────────────────────────────────────────────────────────────────────────┘
-```
-
-- **The app** (`App/`) is the interface. Before each start it writes the strategy and the site list files into a shared App Group container, then starts the VPN through `NETunnelProviderManager`.
-- **The tunnel** (`Tunnel/`) is an `NEPacketTunnelProvider`. It runs `tpws` on a thread as a SOCKS5 proxy on `127.0.0.1`, finds the tunnel's `utun` file descriptor, and runs [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel), which turns the tunnel's IP packets back into TCP connections and hands them to `tpws`. The extension's own sockets skip the tunnel, so `tpws`'s connections go straight to the network.
-- **DNS** is DNS over HTTPS, set in the tunnel's network settings. Lookups are TCP, so they go through `tpws` like everything else.
-- **`tpws` starts once per extension process**, so changing the strategy or the lists restarts the tunnel (about two seconds). *Find a Strategy* uses the same restart for every try.
-- **The widget and Control Center control** (`Widgets/`) and the **App Intents** (`Intents/`) start and stop the same VPN configuration without opening the app.
-
-## Privacy and safety
-
-- **Everything stays on your iPhone.** Settings and lists live in the app's App Group container. Nothing is sent anywhere, and there are no analytics.
-- **It is a local VPN.** iOS shows it as a VPN because that is the only way to see every app's traffic, but there is no VPN server: traffic leaves through your own network, as without ZapretiOS.
-- **Network requests the app makes itself:** subscription and suggested-list downloads you add; *Check a site* and *Find a Strategy* opening the sites you type; encrypted DNS lookups to the provider you pick (Cloudflare or Google) while the bypass is on; and, for block diagnosis, a DNS-over-HTTPS lookup of those sites.
-- **Built from source.** `tpws` and `hev-socks5-tunnel` are compiled from the vendored sources during the build; the repository contains no prebuilt binaries.
-
-## Limitations
-
-- **TCP only.** zapret's `nfqws`, which handles UDP and QUIC, cannot run on iOS. UDP traffic (QUIC, HTTP/3) is dropped while the bypass is on, and apps fall back to TCP.
-- **One VPN at a time.** iOS runs one VPN; turning on another one turns ZapretiOS off.
-- **Memory.** iOS limits a VPN extension to about 50 MB. `tpws` keeps every list entry in memory, so the app warns when your subscriptions hold more than about 250,000 entries.
-- **Strategies depend on your network.** What works on one provider may not work on another, which is what *Find a Strategy* is for.
-- **IP blocks** cannot be bypassed by `tpws`. *Find a Strategy* tells you when that is the problem.
-- **Shortcuts and Control Center** start the bypass with the settings from its last start in the app.
-- **The simulator** shows the interface, but the VPN only runs on a real iPhone or iPad.
-
-## Development
-
-```
-App/            the app (SwiftUI): pages, Find a Strategy, site lists, settings
-Tunnel/         the Packet Tunnel extension: starts tpws and hev-socks5-tunnel
-Widgets/        the Home Screen / Lock Screen widget and the Control Center control
-Intents/        App Intents for Siri, Shortcuts, and the Action button
-Shared/         code in every target: presets, strategies, tunnel settings, list files
-Native/         the iOS glue for the C engines (headers, a wordexp shim)
-Localization/   translations, one JSON file per language
-Icon/           the app icon (Icon Composer) and accent color
-Vendor/         zapret's sources (tpws) and hev-socks5-tunnel
-tools/          build scripts, localization tools, Find a Strategy logic checks
-project.yml     the XcodeGen spec; the Xcode project is generated, never committed
+```bash
+tools/build-native.sh
+xcodegen generate
+open Zapret.xcodeproj
 ```
 
-| Check | Command |
+Схема **Zapret**, устройство — ваш iPhone. Симулятор показывает интерфейс, но VPN в нём не работает.
+
+### Вариант 2: установить готовый IPA
+
+Каждый релиз содержит `Zapret-iOS-<версия>.ipa`. Он подписан ad-hoc, без сертификата и профиля, поэтому его нужно переподписать своим **платным** сертификатом:
+
+- [Feather](https://github.com/khcrysalis/Feather)
+- [Sideloadly](https://sideloadly.io)
+- [AltStore](https://altstore.io)
+
+Инструмент должен сохранить для приложения **и обоих расширений** (`ZapretTunnel`, `ZapretWidgets`):
+
+- **Network Extensions → Packet Tunnel**;
+- **App Groups** (имя группы может быть любым; приложение читает его из профиля).
+
+После установки откройте Zapret и нажмите кнопку питания. iOS попросит добавить VPN-конфигурацию — разрешите.
+
+> **Бесплатный Apple ID не подойдёт.** AltStore/SideStore с бесплатным аккаунтом установят приложение, но не смогут подписать VPN-расширение, и переключатель не запустится. «Дикие» сертификаты обычно тоже не имеют нужных capability.
+
+---
+
+## Как пользоваться
+
+1. **Включите обход.** Нажмите круглую кнопку. В строке состояния появится VPN.
+2. **Проверьте сайт.** Введите адрес в «Проверить сайт». Если не открывается — запустите **Подбор стратегии**.
+3. **Выберите рабочую стратегию.** Подбор сам прогонит все стратегии в текущей сети и покажет, какие работают и с какой скоростью. Нажмите «Использовать».
+4. **Настройте списки.** По умолчанию обход работает для всех сайтов. Если нужны только заблокированные — переключите «Сайты» на «Мой список» и включите списки Flowseal на вкладке «Сайты».
+5. **Добавьте виджет** на экран блокировки или Пункт управления.
+
+Совет: прогоните подбор отдельно на Wi-Fi и на мобильной сети — DPI у них разный.
+
+---
+
+## Что именно портировано из zapret, а что нет
+
+**Работает через tpws:**
+
+- `--split-pos` (включая маркеры `host`, `sld`, `midsld`, `endsld`, `endhost`, `sniext`, `method`);
+- `--disorder` (в том числе `=http` / `=tls`);
+- `--oob`, `--oob-data`;
+- `--tlsrec`, `--tlsrec-pos`;
+- `--hostcase`, `--domcase`, `--hostdot`, `--hosttab`, `--hostnospace`, `--hostspell`, `--hostpad`;
+- `--methodeol`, `--methodspace`, `--unixeol`;
+- `--filter-tcp`, `--filter-l7`, `--filter-l3`;
+- `--tamper-start`, `--tamper-cutoff`;
+- `--hostlist`, `--hostlist-exclude`, `--hostlist-auto`, `--ipset`, `--ipset-exclude`;
+- несколько профилей через `--new`.
+
+**Работает через UDP relay:**
+
+- QUIC fake (выбранный `quic_initial*.bin`) с TTL и числом повторов;
+- Discord voice fake (`ACTIVE_DISCORD_UDP.bin`) на 19294–19344 и 50000–50100;
+- Game filter fake (`ACTIVE_GAME_UDP.bin`) для IPv4-адресов из «Моего списка»;
+- `udplen` / QUIC padding (дополнение UDP-датаграмм, а не кадр внутри QUIC);
+- блокировка UDP/443;
+- прямой пропуск UDP.
+
+**Невозможно на стоковом iOS (честно показано в приложении):**
+
+- `fake` с `badseq`, `ts`, `md5sig` и другими сырыми TCP-полями;
+- `seqovl` (перекрытие sequence numbers);
+- `syndata`;
+- `ip_id=zero` и прочие поля IP-заголовка;
+- WinDivert/NFQUEUE, разумеется, тоже.
+
+Ничего не «делает вид», что работает: в карточке каждой стратегии есть исходный файл, оригинальная команда и список замен. Для импортированной строки `winws` приложение показывает те же предупреждения.
+
+---
+
+## Ограничения
+
+- **Один VPN одновременно.** Включение другого VPN выключает Zapret.
+- **Память расширения ~50 МБ.** tpws держит списки в памяти; приложение предупреждает, когда подписки превышают ~250 000 записей. Встроенный `ipset-all` большой, поэтому по умолчанию выключен.
+- **Стратегии зависят от провайдера.** То, что работает в одной сети, может не работать в другой. Для этого есть подбор.
+- **IP-блокировки** tpws не обходит; подбор сообщает, если проблема в адресе.
+- **Симулятор** показывает интерфейс, но VPN работает только на устройстве.
+- **Свободный Apple ID** не подписывает Network Extension.
+- **Виджет и Пункт управления** используют последнюю сохранённую конфигурацию. После переподписи с другим bundle ID откройте приложение один раз, чтобы они нашли VPN-профиль.
+- **Локальная сеть исключена из туннеля:** mDNS, AirPlay, принтеры, Chromecast и локальные игры не идут через VPN.
+
+---
+
+## Разработка
+
+```
+App/            SwiftUI: экраны, подбор, списки, редактор, настройки
+Shared/         модели, каталог стратегий, tpws-флаги, конфиг туннеля, списки
+Tunnel/         NEPacketTunnelProvider, UDP relay на C, поиск utun
+Widgets/        виджет и Control Center
+Intents/        Siri, Shortcuts, Action Button
+Native/         C-мост для tpws/hev
+Vendor/         zapret/tpws и пропатченный hev-socks5-tunnel
+Resources/      списки и фейки Flowseal (MIT)
+Localization/   en/ru и остальные языки, инструмент сборки String Catalog
+Tests/          юнит-тесты каталога, импорта, конфига и UDP
+tools/          сборка native/IPA, локализация, проверки
+docs/           план, совместимость, патч hev
+```
+
+Проверки:
+
+| Что | Команда |
 |---|---|
-| Simulator build | `xcodegen generate && xcodebuild -project ZapretiOS.xcodeproj -scheme ZapretiOS -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO build` |
-| Find a Strategy logic | `tools/check-finder.sh` |
-| Translations | `python3 tools/l10n.py check` |
-| Signed IPA for your iPhone | `tools/build-ipa.sh` |
-| Ad hoc IPA for a release (checked for personal paths) | `tools/build-sideload-ipa.sh` |
+| Сборка симулятора | `xcodegen generate && xcodebuild -project Zapret.xcodeproj -scheme Zapret -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 16 Pro' -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build` |
+| Тесты | `xcodebuild -project Zapret.xcodeproj -scheme Zapret -destination 'platform=iOS Simulator,name=iPhone 16 Pro' ONLY_ACTIVE_ARCH=YES test` |
+| Все стратегии валидны | тест `StrategyCatalogTests.testEveryPresetIsValidTpws` |
+| Локализации | `python3 tools/l10n.py check -m` и `python3 tools/l10n.py build` |
+| UDP relay (macOS) | `python3 tools/udp-relay-test.py` |
+| Подписанная IPA | `tools/build-ipa.sh` |
+| Ad-hoc IPA для релиза | `tools/build-sideload-ipa.sh` |
 
-Debug builds have sample states for screenshots: launch with `ZAPRET_DEMO=on` for a running bypass, or `ZAPRET_FINDER_SAMPLE=start|progress|verdict` for Find a Strategy.
+Debug-состояния для скриншотов: `ZAPRET_DEMO=on` (работающий обход) и `ZAPRET_FINDER_SAMPLE=start|progress|verdict`.
 
-## Languages
+---
 
-English, Türkçe, Deutsch, Español, Italiano, Français, Português (Brasil), and Русский. ZapretiOS follows your iPhone's language, or the language you choose for it in **Settings → Apps → Zapret → Language**.
+## Приватность и безопасность
 
-The translations were written to read naturally in each language rather than word for word. Improvements are welcome; see [Localization/BRIEF.md](Localization/BRIEF.md) for the tone and terms.
+- Всё остаётся на iPhone: настройки и списки — в App Group, никакой аналитики и аккаунтов.
+- Это **локальный** VPN: сервера нет, трафик выходит через вашу сеть, как обычно.
+- Сетевые запросы приложения: загрузка подписок и списков Flowseal, проверка сайтов, DoH-запросы к выбранному провайдеру, диагностика блокировок.
+- `tpws`, `hev` и UDP relay собираются из исходников при сборке; в репозитории нет готовых бинарников.
+- Приложение не предназначено для обхода закона. Ответственность за использование — на вас.
 
-## Contributing
+---
 
-Bug reports, strategy reports, translations, and code are all welcome. Questions go in [Discussions](https://github.com/gorlev/Zapret-iOS/discussions), bugs and ideas in [Issues](https://github.com/gorlev/Zapret-iOS/issues/new/choose), and security problems through a [private report](SECURITY.md). Before opening a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
+## Лицензии
 
-## Acknowledgements and license
+Код приложения — MIT. Подробности и полные тексты — в [NOTICE](NOTICE) и [LICENSE](LICENSE).
 
-ZapretiOS is the iPhone and iPad version of **[ZapretMac](https://github.com/gorlev/ZapretMac)**: its strategies, site-list logic, Find a Strategy scans, and translations come from there, adapted to iOS.
+- [gorlev/Zapret-iOS](https://github.com/gorlev/Zapret-iOS) — MIT;
+- [bol-van/zapret](https://github.com/bol-van/zapret) — MIT;
+- [heiher/hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) — MIT;
+- [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) — MIT;
+- [absolute2007/zapret-ios](https://github.com/absolute2007/zapret-ios) — MIT, идеи профилей сети и UDP-фейков; byedpi в этом проекте не используется.
 
-ZapretiOS is a graphical front end for **[zapret](https://github.com/bol-van/zapret)** by **bol-van**. All of the actual bypass work is done by zapret's `tpws`. Packets reach it through **[hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)** by **heiher**. ZapretiOS is not affiliated with either project.
+---
 
-ZapretiOS is released under the [MIT License](LICENSE). zapret, vendored under `Vendor/zapret`, is MIT-licensed; see [Vendor/zapret/LICENSE.txt](Vendor/zapret/LICENSE.txt). hev-socks5-tunnel, vendored under `Vendor/hev-socks5-tunnel`, is MIT-licensed; see [Vendor/hev-socks5-tunnel/LICENSE](Vendor/hev-socks5-tunnel/LICENSE).
+## Благодарности
 
-> [!NOTE]
-> ZapretiOS is meant to help people reach information on networks that block it. You are responsible for following the laws and rules that apply where you use it.
+Спасибо **bol-van** за zapret, **Flowseal** за стратегии и списки, **heiher** за hev-socks5-tunnel, **gorlev** за современный iOS-клиент, на котором построен интерфейс.

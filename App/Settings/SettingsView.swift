@@ -32,6 +32,7 @@ struct SettingsView: View {
             Form {
                 AppearanceSection()
                 GeneralSection()
+                TrafficSection()
                 AdvancedSection()
                 AboutSection()
             }
@@ -133,7 +134,8 @@ private struct AccentSwatch: View {
                     }
                 }
                 .overlay(Circle().strokeBorder(.primary.opacity(0.15), lineWidth: 1))
-                .contentShape(Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(theme.name)
@@ -155,7 +157,10 @@ private struct GeneralSection: View {
         } header: {
             Text("General")
         } footer: {
-            Text("While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.")
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text("While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.")
+                Text("Only one VPN can run at a time. Turning on another one turns Zapret off.")
+            }
         }
         Section {
             Toggle("Show every connection in the log", isOn: $prefs.verboseLog)
@@ -164,6 +169,49 @@ private struct GeneralSection: View {
             Text("Log")
         } footer: {
             Text("Off logs only errors, which also stops the connection count on Overview.")
+        }
+    }
+}
+
+// MARK: - Traffic
+
+private struct TrafficSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        Section {
+            Picker("DNS", selection: $model.dns) {
+                ForEach(DNSChoice.allCases) { choice in
+                    Text(choice.title).tag(choice)
+                }
+            }
+            Picker("UDP / QUIC", selection: $model.udpMode) {
+                ForEach(UDPMode.allCases) { mode in
+                    Text(mode.title).tag(mode)
+                }
+            }
+            if model.udpMode == .fake {
+                Stepper(value: $model.udpTTL, in: 1...255) {
+                    LabeledContent("Fake packet TTL", value: "\(model.udpTTL)")
+                }
+                Stepper(value: $model.udpRepeats, in: 1...20) {
+                    LabeledContent("Fake packets per datagram", value: "\(model.udpRepeats)")
+                }
+                Toggle("QUIC padding", isOn: $model.quicPadding)
+                Toggle("Discord voice fake", isOn: $model.discordVoice)
+                Toggle("Game filter (UDP)", isOn: $model.gameFilter)
+            }
+        } header: {
+            Text("Traffic")
+        } footer: {
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(model.udpMode.detail)
+                if model.udpMode == .fake {
+                    Text("TTL and repeats apply to fake packets only.")
+                }
+                Text("DoH encrypts DNS queries; plain 1.1.1.1 and the provider DNS do not.")
+            }
         }
     }
 }
@@ -228,14 +276,90 @@ private struct AboutSection: View {
             LabeledContent("Zapret", value: BuildInfo.appVersion)
             LabeledContent("tpws (zapret)", value: String(BuildInfo.zapretCommit.prefix(10)))
             LabeledContent("hev-socks5-tunnel", value: String(BuildInfo.hevCommit.prefix(10)))
+            NavigationLink("Licenses") { LicensesView() }
         } header: {
             Text("About")
         } footer: {
-            Text("The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.")
+            Text("Strategies and lists: Flowseal/zapret-discord-youtube (MIT). Engine: bol-van/zapret tpws (MIT). tun2socks: heiher/hev-socks5-tunnel (MIT). Based on gorlev/Zapret-iOS (MIT).")
         }
-        Section("Licenses") {
-            Link("zapret license", destination: URL(string: "https://github.com/bol-van/zapret/blob/master/docs/LICENSE.txt")!)
-            Link("hev-socks5-tunnel license", destination: URL(string: "https://github.com/heiher/hev-socks5-tunnel/blob/master/LICENSE")!)
+    }
+}
+
+/// Short MIT notes for the projects this app is built on. Copyright lines and
+/// the license body are legal text, kept in English.
+private struct LicensesView: View {
+    private let mitBody = """
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    """
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.xxl) {
+                license("zapret (tpws)", copyright: "Copyright (c) bol-van and contributors")
+                license("hev-socks5-tunnel", copyright: "Copyright (c) heiher and contributors")
+                license("Flowseal/zapret-discord-youtube", copyright: "Copyright (c) Flowseal and contributors")
+                license("Zapret-iOS", copyright: "Copyright (c) gorlev and contributors")
+                NavigationLink("Full third-party notices") { ThirdPartyNoticesView() }
+            }
+            .frame(maxWidth: 640)
+            .padding(Space.margin)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle("Licenses")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func license(_ name: String, copyright: String) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(name)
+                .font(.headline)
+            Text("MIT License")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Text(copyright)
+                .font(.footnote.monospaced())
+                .foregroundStyle(.secondary)
+            Text(mitBody)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Space.lg)
+        .card()
+    }
+}
+
+/// The full licence texts shipped in Resources/notices. Legal text stays in
+/// English; the screen is deliberately plain and selectable.
+private struct ThirdPartyNoticesView: View {
+    @State private var text = ""
+
+    var body: some View {
+        ScrollView {
+            Text(text)
+                .font(.footnote.monospaced())
+                .textSelection(.enabled)
+                .frame(maxWidth: 720, alignment: .leading)
+                .padding(Space.lg)
+                .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle("Third-party notices")
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            guard let url = Bundle.main.url(forResource: "THIRD_PARTY_NOTICES",
+                                            withExtension: "txt", subdirectory: "notices") else {
+                text = String(localized: "The notices file is missing from this build.")
+                return
+            }
+            text = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
         }
     }
 }
