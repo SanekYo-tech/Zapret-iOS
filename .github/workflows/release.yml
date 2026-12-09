@@ -1,4 +1,4 @@
-﻿name: Release IPA
+name: Release IPA
 
 on:
   push:
