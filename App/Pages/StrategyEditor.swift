@@ -187,9 +187,9 @@ struct StrategyEditor: View {
     }
 
     private func save() {
-        var final = draft
-        final.options = options
-        model.save(final)
+        var updated = draft
+        updated.options = options
+        model.save(updated)
         dismiss()
     }
 }
