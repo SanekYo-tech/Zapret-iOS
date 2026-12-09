@@ -34,7 +34,15 @@ jobs:
             zsh tools/build-sideload-ipa.sh
           fi
 
-      - name: Upload IPA
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        with:
+          name: Zapret-iOS-ipa
+          path: build/release/*.ipa
+          if-no-files-found: error
+
+      - name: Upload IPA to release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
