@@ -100,8 +100,10 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 TunnelLog.write("Could not find the tunnel's file descriptor.")
                 throw TunnelError.noTunnel
             }
-            try Engines.startHev(tunFD: fd, udp: udpRunning)
+            // Mark it before the call: startHev can throw only after its
+            // thread has started, so the catch below must ask it to stop.
             hevStarted = true
+            try Engines.startHev(tunFD: fd, udp: udpRunning)
             TunnelLog.write("Tunnel up.")
         } catch {
             // A failed start must not leave a relay thread or hev task behind.
