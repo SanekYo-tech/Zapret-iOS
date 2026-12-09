@@ -48,7 +48,7 @@ struct StrategyEditor: View {
                     Button("Cancel", role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(draft.editing == nil ? "Create" : "Save", role: .confirm) { save() }
+                    Button(draft.editing == nil ? "Create" : "Save") { save() }
                         .disabled(nameIsEmpty || !issues.isEmpty)
                 }
             }

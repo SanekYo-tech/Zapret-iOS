@@ -3,7 +3,7 @@ import Foundation
 /// One strategy for HTTP and another for HTTPS in one tpws command: two
 /// desync profiles, `--filter-tcp=80 <http> --new --filter-tcp=443 <https>`.
 public struct StrategyProfiles: Equatable, Sendable {
-    public static let separator = "--new"
+    public nonisolated static let separator = "--new"
 
     public var http: StrategyOptions
     public var https: StrategyOptions
@@ -35,7 +35,7 @@ public struct StrategyProfiles: Equatable, Sendable {
 
     /// Cuts an argument list into profiles at every `--new`.
     /// A list without `--new` is one profile.
-    public static func split(_ arguments: [String]) -> [[String]] {
+    public nonisolated static func split(_ arguments: [String]) -> [[String]] {
         var parts: [[String]] = [[]]
         for arg in arguments {
             if arg == separator { parts.append([]) } else { parts[parts.count - 1].append(arg) }
@@ -44,7 +44,7 @@ public struct StrategyProfiles: Equatable, Sendable {
     }
 
     /// Joins profiles with `--new` between them.
-    public static func join(_ parts: [[String]]) -> [String] {
+    public nonisolated static func join(_ parts: [[String]]) -> [String] {
         var out: [String] = []
         for (i, part) in parts.enumerated() {
             if i > 0 { out.append(separator) }
