@@ -1,6 +1,7 @@
 import XCTest
 @testable import Zapret
 
+@MainActor
 final class StrategyCatalogTests: XCTestCase {
     func testEveryPresetIsValidTpws() {
         for preset in Preset.all {
@@ -62,6 +63,7 @@ final class StrategyCatalogTests: XCTestCase {
     }
 }
 
+@MainActor
 final class StrategyImportTests: XCTestCase {
     func testOldWinwsLineBecomesValidTpws() throws {
         let line = "winws --dpi-desync=multisplit --dpi-desync-split-pos=1,midsld --dpi-desync-fooling=md5sig --filter-tcp=80,443"
@@ -106,6 +108,7 @@ final class StrategyImportTests: XCTestCase {
     }
 }
 
+@MainActor
 final class TunnelConfigTests: XCTestCase {
     func testGoogleProfileComesFirstInAllSites() {
         var lists = TunnelLists()
@@ -172,6 +175,7 @@ final class TunnelConfigTests: XCTestCase {
     }
 }
 
+@MainActor
 final class UDPConfigTests: XCTestCase {
     func testDefaultTTLIsSmall() {
         XCTAssertEqual(UDPConfig().ttl, 8)
@@ -207,6 +211,7 @@ final class UDPConfigTests: XCTestCase {
     }
 }
 
+@MainActor
 final class DomainTests: XCTestCase {
     func testStrictPrefixSurvives() {
         XCTAssertEqual(Domains.normalize("^DNS.Google"), "^dns.google")
@@ -215,6 +220,7 @@ final class DomainTests: XCTestCase {
     }
 }
 
+@MainActor
 final class TunnelStatusTests: XCTestCase {
     func testMissingFieldsDecodeAsDefaults() throws {
         let status = try JSONDecoder().decode(TunnelStatus.self, from: Data("{\"txPackets\":4}".utf8))
@@ -224,6 +230,7 @@ final class TunnelStatusTests: XCTestCase {
     }
 }
 
+@MainActor
 final class StrategyOptionsTests: XCTestCase {
     func testRoundTrip() {
         let source = "--filter-tcp=443 --tlsrec=sniext+1 --split-pos=1,midsld --disorder --hostcase"
