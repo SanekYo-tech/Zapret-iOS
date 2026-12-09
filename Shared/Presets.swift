@@ -8,7 +8,7 @@ import Foundation
 /// stock iPhone. The difference is shown in the app: nothing is silently
 /// dropped. `commandLine` is the general-list profile; `googleCommandLine` is
 /// the YouTube/Google-list profile when it differs.
-public struct Preset: Identifiable, Equatable, Hashable, Sendable {
+public nonisolated struct Preset: Identifiable, Equatable, Hashable, Sendable {
     public enum Family: String, CaseIterable, Sendable {
         case classic, alt, experimental, fakeTLS, simpleFake, ios
 
